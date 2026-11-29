@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "mlpfrien:golden_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "mlpfrien:golden_planks"
+  }
+}

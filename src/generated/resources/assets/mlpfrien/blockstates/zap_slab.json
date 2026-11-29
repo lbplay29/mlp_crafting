@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mlpfrien:block/zap_slab"
+    },
+    "type=double": {
+      "model": "mlpfrien:block/zap_planks"
+    },
+    "type=top": {
+      "model": "mlpfrien:block/zap_slab_top"
+    }
+  }
+}

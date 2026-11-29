@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mlpfrien:zap_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "zap_slb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mlpfrien:zap_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "zap_slb"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mlpfrien:zap_slab"
+    ]
+  }
+}

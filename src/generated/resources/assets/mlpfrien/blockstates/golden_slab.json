@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mlpfrien:block/golden_slab"
+    },
+    "type=double": {
+      "model": "mlpfrien:block/golden_planks"
+    },
+    "type=top": {
+      "model": "mlpfrien:block/golden_slab_top"
+    }
+  }
+}

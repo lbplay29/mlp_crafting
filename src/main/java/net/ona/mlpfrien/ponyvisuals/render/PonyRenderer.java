@@ -28,6 +28,7 @@ import net.minecraft.world.scores.Scoreboard;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.ona.mlpfrien.ponyvisuals.HornAuraLayer;
+import net.ona.mlpfrien.ponyvisuals.models.PonyArmorLayer;
 import net.ona.mlpfrien.ponyvisuals.models.PonyModel;
 import org.jetbrains.annotations.NotNull;
 
@@ -39,6 +40,7 @@ public class PonyRenderer extends LivingEntityRenderer<AbstractClientPlayer, Pon
         super(context, new PonyModel<>(context.bakeLayer(PonyModel.LAYER_LOCATION)), shadowRadius);
         this.addLayer(new PonyItemInHand<>(this,context.getItemInHandRenderer()));
         this.addLayer(new HornAuraLayer<>(this));
+        this.addLayer(new PonyArmorLayer<>(this, context));
     }
     public void render(AbstractClientPlayer entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPonyEvent.Pre(entity, this, partialTicks, poseStack, buffer, packedLight)).isCanceled()) return;
@@ -127,11 +129,7 @@ public class PonyRenderer extends LivingEntityRenderer<AbstractClientPlayer, Pon
         } else if (f > 0.0F) {
             super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick, scale);
             float f4 = entity.isInWater() || entity.isInFluidType((fluidType, height) -> entity.canSwimInFluidType(fluidType)) ? -90.0F - entity.getXRot() : -90.0F;
-            float f5 = Mth.lerp(f, 0.0F, f4);
-            poseStack.mulPose(Axis.XP.rotationDegrees(f5+(90)));
-            if (entity.isVisuallySwimming()) {
-                poseStack.translate(0.0F, -1.0F, 0.3F);
-            }
+            poseStack.mulPose(Axis.XP.rotationDegrees(f4+(90)));
         } else {
             super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick, scale);
         }

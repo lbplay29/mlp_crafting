@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "mlpfrien:block/golden_leaves"
+    },
+    "age=1": {
+      "model": "mlpfrien:block/golden_leaves_flowering"
+    },
+    "age=2": {
+      "model": "mlpfrien:block/golden_leaves_budding"
+    },
+    "age=3": {
+      "model": "mlpfrien:block/golden_leaves_mature"
+    }
+  }
+}

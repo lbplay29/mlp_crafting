@@ -12,15 +12,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.ona.mlpfrien.ponyvisuals.models.PonyModel;
 
-/**
- * Draws the unicorn horn's HornOverlay part with the same glowing, pulsing, shader-pack-friendly
- * aura as held items (MagicAuraRenderer), in the pony's aura color.
- *
- * PonyModel.renderToBuffer skips HornOverlay, so it isn't also drawn with the normal skin.
- */
 @OnlyIn(Dist.CLIENT)
 public class HornAuraLayer<T extends AbstractClientPlayer, M extends PonyModel<T>> extends RenderLayer<T, M> {
-    /** Horn aura opacity relative to the item aura. Raise it for a stronger horn glow. */
     private static final float HORN_ALPHA_MULTIPLIER = 1.0F;
 
     public HornAuraLayer(RenderLayerParent<T, M> renderer) {
@@ -28,11 +21,10 @@ public class HornAuraLayer<T extends AbstractClientPlayer, M extends PonyModel<T
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T player,
-                       float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T player, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
         M model = getParentModel();
-        // setupAnim already decided these: horn only for unicorns, overlay only while using magic.
+
         if (!model.head.visible || !model.Horn.visible || !model.HornOverlay.visible) return;
         if (player.isInvisible()) return;
 

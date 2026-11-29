@@ -110,10 +110,6 @@ public class PonyClientEvents {
         if (cooldown>0) {
             cooldown--;
         }
-
-        if (player.getData(PonyAttachments.PONY_DATA).cutieMark()== PonyData.CUTIE_MARKS.ERROR && !(Minecraft.getInstance().screen instanceof PonyCreatorGUI)) {
-            Minecraft.getInstance().setScreen(new PonyCreatorGUI(false));
-        }
     }
 
     @SubscribeEvent

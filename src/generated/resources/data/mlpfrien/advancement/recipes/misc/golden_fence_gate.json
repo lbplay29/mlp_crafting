@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "goldn_fnc_gt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mlpfrien:golden_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mlpfrien:golden_fence_gate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "goldn_fnc_gt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mlpfrien:golden_fence_gate"
+    ]
+  }
+}

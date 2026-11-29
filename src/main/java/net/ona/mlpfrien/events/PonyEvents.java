@@ -50,6 +50,7 @@ import net.ona.mlpfrien.data.skill.PonySkills;
 import net.ona.mlpfrien.data.skill.SkillManager;
 import net.ona.mlpfrien.data.skill.SkillStateData;
 import net.ona.mlpfrien.data.skill.SkillTrees;
+import net.ona.mlpfrien.gui.PonyCreatorGUI;
 import net.ona.mlpfrien.init.PonyTriggers;
 import net.ona.mlpfrien.magic.DelayedSpellManager;
 import net.ona.mlpfrien.magic.SpellCaster;
@@ -57,11 +58,14 @@ import net.ona.mlpfrien.network.ChangeScreenPayload;
 import net.ona.mlpfrien.util.PonyAttributeManager;
 import net.ona.mlpfrien.util.ReplacingPlaceContext;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID)
 public class PonyEvents {
-    private static int castingTime = 0;
+    private static final Map<UUID, Integer> castingTime = new HashMap<>();
 
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event) {
@@ -87,13 +91,15 @@ public class PonyEvents {
                 player.removeEffect(MobEffects.NIGHT_VISION);
             }
         }
-        if (unicornData.isCasting() && castingTime <= 0) {
-            castingTime = 20;
+        UUID id = player.getUUID();
+        int timer = castingTime.getOrDefault(id, 0);
+        if (unicornData.isCasting() && timer <= 0) {
+            timer = 20;
         }
 
-        if (castingTime > 0) {
-            castingTime--;
-            if (castingTime == 0) {
+        if (timer > 0) {
+            timer--;
+            if (timer == 0) {
                 UnicornData currentData = player.getData(PonyAttachments.UNICORN_DATA);
                 player.setData(PonyAttachments.UNICORN_DATA, new UnicornData(currentData.spells(), currentData.equippedSpells(), currentData.spellSlots(), currentData.mana(),
                         currentData.max_mana(), currentData.level(), false));
@@ -260,6 +266,9 @@ public class PonyEvents {
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {return;}
         PonyAttributeManager.applyModifiers(player.getData(PonyAttachments.PONY_DATA),player);
+        if (player.getData(PonyAttachments.PONY_DATA).cutieMark()== PonyData.CUTIE_MARKS.ERROR && !(Minecraft.getInstance().screen instanceof PonyCreatorGUI)) {
+            PacketDistributor.sendToPlayer(player, new ChangeScreenPayload(ChangeScreenPayload.ScreenType.creator));
+        }
         player.refreshDimensions();
     }
 

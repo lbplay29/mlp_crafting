@@ -56,6 +56,7 @@ public class PonyItemInHand<T extends AbstractClientPlayer, M extends PonyModel<
     private void renderOffhandItem(T livingEntity, ItemStack stack, HumanoidArm arm, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         getParentModel().root.translateAndRotate(poseStack);
+        getParentModel().Arms.translateAndRotate(poseStack);
         if (arm == HumanoidArm.LEFT) {
             getParentModel().leftArm.translateAndRotate(poseStack);
         } else {
@@ -90,6 +91,7 @@ public class PonyItemInHand<T extends AbstractClientPlayer, M extends PonyModel<
         poseStack.pushPose();
         PonyData data = livingEntity.getData(PonyAttachments.PONY_DATA);
         getParentModel().root.translateAndRotate(poseStack);
+        getParentModel().Arms.translateAndRotate(poseStack);
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         boolean leftHand = arm == HumanoidArm.LEFT;
         float side_mult = leftHand ? 0 : 1;
@@ -110,7 +112,7 @@ public class PonyItemInHand<T extends AbstractClientPlayer, M extends PonyModel<
             }
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F*side_mult));
             poseStack.mulPose(Axis.XP.rotationDegrees(90F));
-            poseStack.translate(0F, 0.3F+(leftHand ? -0.4 : 0), 0.1F);
+            poseStack.translate(0F, 0.3F+(leftHand ? -0.4 : 0), -0.1F);
             if (livingEntity.isUsingItem() && livingEntity.getUseItem()==stack) {
                 poseStack.mulPose(Axis.XP.rotationDegrees(-90F));
                 poseStack.translate(0.2F, 0.1F, leftHand ? -0.2 : -0.5);

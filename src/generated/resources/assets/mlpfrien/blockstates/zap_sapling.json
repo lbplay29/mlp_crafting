@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mlpfrien:block/zap_sapling"
+    }
+  }
+}

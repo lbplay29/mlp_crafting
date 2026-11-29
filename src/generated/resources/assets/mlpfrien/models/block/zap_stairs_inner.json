@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "mlpfrien:block/zap_planks",
+    "side": "mlpfrien:block/zap_planks",
+    "top": "mlpfrien:block/zap_planks"
+  }
+}

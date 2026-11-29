@@ -10,6 +10,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.ona.mlpfrien.ponyvisuals.models.PonyArmorModel;
 import net.ona.mlpfrien.ponyvisuals.models.PonyModel;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
@@ -34,5 +35,7 @@ public class MyLittlePonyCraftingFriendsClient {
     @SubscribeEvent
     public static void registeringLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PonyModel.LAYER_LOCATION, PonyModel::createBodyLayer);
+        event.registerLayerDefinition(PonyArmorModel.INNER_LAYER, PonyArmorModel::createInnerLayer);
+        event.registerLayerDefinition(PonyArmorModel.OUTER_LAYER, PonyArmorModel::createOuterLayer);
     }
 }

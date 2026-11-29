@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "goldn_wd_strp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mlpfrien:golden_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mlpfrien:stripped_golden_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "goldn_wd_strp"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mlpfrien:stripped_golden_wood"
+    ]
+  }
+}
