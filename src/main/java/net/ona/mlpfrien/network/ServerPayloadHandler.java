@@ -36,12 +36,10 @@ public class ServerPayloadHandler {
             return;
         }
 
-        if (player.isFallFlying()) {
-            player.setDeltaMovement(player.getDeltaMovement().x, player.getDeltaMovement().y + 1.0D, player.getDeltaMovement().z);
-            player.hurtMarked = true;
-        } else {
-            player.startFallFlying();
-        }
+        player.setDeltaMovement(player.getDeltaMovement().x, player.getDeltaMovement().y + 1.0D, player.getDeltaMovement().z);
+        player.hurtMarked = true;
+        if (!player.isFallFlying()) player.startFallFlying();
+
     }
 
     public static void handleSpellCasting(SpellCastPayload payload, IPayloadContext context) {

@@ -18,7 +18,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
@@ -44,9 +46,12 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "pony"), "main");
 	public final ModelPart root;
 	public final ModelPart head;
-	public final ModelPart snouts;
 	public final ModelPart Horn;
 	public final ModelPart HornOverlay;
+	public final ModelPart ears;
+	public final ModelPart rightEar;
+	public final ModelPart leftEar;
+	public final ModelPart neck;
 	public final ModelPart hairs;
 	public final ModelPart hair_0;
 	public final ModelPart hair_1;
@@ -56,6 +61,9 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	public final ModelPart hair_5;
 	public final ModelPart hair_6;
 	public final ModelPart heldItem;
+	public final ModelPart snouts;
+	public final ModelPart large;
+	public final ModelPart hat;
 	public final ModelPart body;
 	public final ModelPart tail;
 	public final ModelPart wings;
@@ -63,6 +71,7 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	public final ModelPart lowerWingR;
 	public final ModelPart LWing;
 	public final ModelPart lowerWingR2;
+	public final ModelPart jacket;
 	public final ModelPart Arms;
 	public final ModelPart rightArm;
 	public final ModelPart rightSleeve;
@@ -70,15 +79,20 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	public final ModelPart leftSleeve;
 	public final ModelPart Legs;
 	public final ModelPart rightLeg;
+	public final ModelPart rightBoot;
 	public final ModelPart leftLeg;
+	public final ModelPart leftBoot;
 	public final ModelPart heldItemU;
 
 	public PonyModel(ModelPart root) {
-		super(RenderType::entityTranslucent);
 		this.root = root.getChild("root");
 		this.head = this.root.getChild("head");
 		this.Horn = this.head.getChild("Horn");
 		this.HornOverlay = this.Horn.getChild("HornOverlay");
+		this.ears = this.head.getChild("ears");
+		this.rightEar = this.ears.getChild("rightEar");
+		this.leftEar = this.ears.getChild("leftEar");
+		this.neck = this.head.getChild("neck");
 		this.hairs = this.head.getChild("hairs");
 		this.hair_0 = this.hairs.getChild("hair_0");
 		this.hair_1 = this.hairs.getChild("hair_1");
@@ -89,6 +103,8 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		this.hair_6 = this.hairs.getChild("hair_6");
 		this.heldItem = this.head.getChild("heldItem");
 		this.snouts = this.head.getChild("snouts");
+		this.large = this.snouts.getChild("large");
+		this.hat = this.head.getChild("hat");
 		this.body = this.root.getChild("body");
 		this.tail = this.body.getChild("tail");
 		this.wings = this.body.getChild("wings");
@@ -96,6 +112,7 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		this.lowerWingR = this.RWing.getChild("lowerWingR");
 		this.LWing = this.wings.getChild("LWing");
 		this.lowerWingR2 = this.LWing.getChild("lowerWingR2");
+		this.jacket = this.body.getChild("jacket");
 		this.Arms = this.root.getChild("Arms");
 		this.rightArm = this.Arms.getChild("rightArm");
 		this.rightSleeve = this.rightArm.getChild("rightSleeve");
@@ -103,7 +120,9 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		this.leftSleeve = this.leftArm.getChild("leftSleeve");
 		this.Legs = this.root.getChild("Legs");
 		this.rightLeg = this.Legs.getChild("rightLeg");
+		this.rightBoot = this.rightLeg.getChild("rightBoot");
 		this.leftLeg = this.Legs.getChild("leftLeg");
+		this.leftBoot = this.leftLeg.getChild("leftBoot");
 		this.heldItemU = this.root.getChild("heldItemU");
 	}
 
@@ -113,14 +132,7 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 
 		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, -1.0F));
 
-		PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 44).addBox(-4.0F, -8.9F, -6.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
-				.texOffs(32, 44).addBox(-4.0F, -8.9F, -6.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.15F)), PartPose.offset(0.0F, -17.2F, -4.0F));
-
-		PartDefinition Neck_r1 = head.addOrReplaceChild("Neck_r1", CubeListBuilder.create().texOffs(80, 43).addBox(-2.0F, -1.0F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -2.9F, -0.75F, 0.1745F, 0.0F, 0.0F));
-
-		PartDefinition Ear2_r1 = head.addOrReplaceChild("Ear2_r1", CubeListBuilder.create().texOffs(96, 109).addBox(-1.5F, -4.0F, 0.0F, 3.0F, 4.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-3.5F, -8.5F, -1.0F, 0.0F, 0.0F, -0.3927F));
-
-		PartDefinition Ear1_r1 = head.addOrReplaceChild("Ear1_r1", CubeListBuilder.create().texOffs(88, 109).addBox(-1.5F, -4.0F, 0.0F, 3.0F, 4.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(3.5F, -8.5F, -1.0F, 0.0F, 0.0F, 0.3927F));
+		PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 44).addBox(-4.0F, -8.9F, -6.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -17.2F, -4.0F));
 
 		PartDefinition Horn = head.addOrReplaceChild("Horn", CubeListBuilder.create(), PartPose.offset(0.0F, 17.5F, 7.0F));
 
@@ -131,6 +143,20 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 
 		PartDefinition cube_r2 = HornOverlay.addOrReplaceChild("cube_r2", CubeListBuilder.create().texOffs(64, 34).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(0.5F))
 				.texOffs(118, 2).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(0.5F)), PartPose.offsetAndRotation(0.0F, -26.0F, -12.25F, 0.5236F, 0.0F, 0.0F));
+
+		PartDefinition ears = head.addOrReplaceChild("ears", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition rightEar = ears.addOrReplaceChild("rightEar", CubeListBuilder.create(), PartPose.offset(-3.2654F, -9.3478F, -0.5F));
+
+		PartDefinition Ear2_r1 = rightEar.addOrReplaceChild("Ear2_r1", CubeListBuilder.create().texOffs(96, 109).addBox(-1.5F, -4.0F, 0.0F, 3.0F, 4.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.2346F, 0.8478F, -0.5F, 0.0F, 0.0F, -0.3927F));
+
+		PartDefinition leftEar = ears.addOrReplaceChild("leftEar", CubeListBuilder.create(), PartPose.offset(3.2654F, -9.3478F, -0.5F));
+
+		PartDefinition Ear1_r1 = leftEar.addOrReplaceChild("Ear1_r1", CubeListBuilder.create().texOffs(88, 109).addBox(-1.5F, -4.0F, 0.0F, 3.0F, 4.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.2346F, 0.8478F, -0.5F, 0.0F, 0.0F, 0.3927F));
+
+		PartDefinition neck = head.addOrReplaceChild("neck", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition Neck_r1 = neck.addOrReplaceChild("Neck_r1", CubeListBuilder.create().texOffs(80, 43).addBox(-2.0F, -1.0F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -2.9F, -0.75F, 0.1745F, 0.0F, 0.0F));
 
 		PartDefinition hairs = head.addOrReplaceChild("hairs", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
@@ -373,10 +399,13 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 
 		PartDefinition snouts = head.addOrReplaceChild("snouts", CubeListBuilder.create().texOffs(104, 23).addBox(-2.0F, -3.8F, -7.9F, 4.0F, 3.0F, 2.0F, new CubeDeformation(-0.1F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition Snout_r1 = snouts.addOrReplaceChild("Snout_r1", CubeListBuilder.create().texOffs(110, 23).addBox(-1.0F, -3.0F, -2.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.1F)), PartPose.offsetAndRotation(0.0F, -2.25F, -5.5F, -0.7854F, 0.0F, 0.0F));
+		PartDefinition large = snouts.addOrReplaceChild("large", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -2.5F, -8.0F, 8.0F, 7.0F, 15.0F, new CubeDeformation(-0.26F))
-				.texOffs(0, 22).addBox(-4.0F, -2.5F, -8.0F, 8.0F, 7.0F, 15.0F, new CubeDeformation(0.05F)), PartPose.offset(0.0F, -14.7F, 2.0F));
+		PartDefinition Snout_r1 = large.addOrReplaceChild("Snout_r1", CubeListBuilder.create().texOffs(110, 23).addBox(-1.0F, -3.0F, -2.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.1F)), PartPose.offsetAndRotation(0.0F, -2.25F, -6.5F, -0.7854F, 0.0F, 0.0F));
+
+		PartDefinition hat = head.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 44).addBox(-4.0F, -8.9F, -6.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.15F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -2.5F, -8.0F, 8.0F, 7.0F, 15.0F, new CubeDeformation(-0.26F)), PartPose.offset(0.0F, -14.7F, 2.0F));
 
 		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create(), PartPose.offset(0.0F, -1.0F, 6.0F));
 
@@ -423,6 +452,8 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 
 		PartDefinition cube_r117 = lowerWingR2.addOrReplaceChild("cube_r117", CubeListBuilder.create().texOffs(66, 98).addBox(-1.0F, -1.0F, -2.0F, 2.0F, 1.0F, 5.0F, new CubeDeformation(0.005F)), PartPose.offsetAndRotation(-2.75F, 0.5F, 2.0F, 0.0F, -0.4363F, 0.0F));
 
+		PartDefinition jacket = body.addOrReplaceChild("jacket", CubeListBuilder.create().texOffs(0, 22).addBox(-4.0F, -2.5F, -8.0F, 8.0F, 7.0F, 15.0F, new CubeDeformation(0.05F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
 		PartDefinition Arms = root.addOrReplaceChild("Arms", CubeListBuilder.create(), PartPose.offset(0.0F, -11.0F, -3.0F));
 
 		PartDefinition rightArm = Arms.addOrReplaceChild("rightArm", CubeListBuilder.create().texOffs(0, 60).addBox(-2.0F, -10.75F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(-0.25F)), PartPose.offset(-2.0F, 11.0F, -1.0F));
@@ -435,16 +466,21 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 
 		PartDefinition Legs = root.addOrReplaceChild("Legs", CubeListBuilder.create(), PartPose.offset(0.0F, -11.0F, 7.0F));
 
-		PartDefinition rightLeg = Legs.addOrReplaceChild("rightLeg", CubeListBuilder.create().texOffs(32, 60).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(-0.25F))
-				.texOffs(64, 73).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-2.0F, 11.25F, 0.0F));
+		PartDefinition rightLeg = Legs.addOrReplaceChild("rightLeg", CubeListBuilder.create().texOffs(32, 60).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(-0.25F)), PartPose.offset(-2.0F, 11.25F, 0.0F));
 
-		PartDefinition leftLeg = Legs.addOrReplaceChild("leftLeg", CubeListBuilder.create().texOffs(48, 60).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(-0.25F))
-				.texOffs(72, 28).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(2.0F, 11.25F, 0.0F));
+		PartDefinition rightBoot = rightLeg.addOrReplaceChild("rightBoot", CubeListBuilder.create().texOffs(64, 73).addBox(-2.0F, -7.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -4.0F, 0.0F));
 
-		PartDefinition heldItemU = root.addOrReplaceChild("heldItemU", CubeListBuilder.create(), PartPose.offset(7.0F, -12.2F, -11.0F));
+		PartDefinition leftLeg = Legs.addOrReplaceChild("leftLeg", CubeListBuilder.create().texOffs(48, 60).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(-0.25F)), PartPose.offset(2.0F, 11.25F, 0.0F));
+
+		PartDefinition leftBoot = leftLeg.addOrReplaceChild("leftBoot", CubeListBuilder.create().texOffs(72, 28).addBox(-2.0F, -11.0F, -2.0F, 4.0F, 11.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition heldItemU = root.addOrReplaceChild("heldItemU", CubeListBuilder.create(), PartPose.offset(7.0F, -11.2F, -16.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
+
+
+
 
 
 	public boolean crouching;
@@ -457,6 +493,10 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	private AnimationDefinition armAnimation = PonyAnimation.block;
 	private final Map<AbstractClientPlayer, LeanState> leanStates = new WeakHashMap<>();
 	private static class LeanState { float forwardLean = 0.0F;float sideLean = 0.0F;}
+
+	private boolean hasHelmet(AbstractClientPlayer player) {
+		return PonyArmorModel.wearsArmor(player, EquipmentSlot.HEAD);
+	}
 
 	@Override
 	public void setupAnim(AbstractClientPlayer entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
@@ -478,7 +518,7 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		hornLogic(entity);
 
 		for (int i=0;i<this.maneStyles;i++) {
-			this.hairs.getChild("hair_"+i).visible= dataA.maneStyle() == i;
+			this.hairs.getChild("hair_"+i).visible= dataA.maneStyle() == i && !hasHelmet(entity);
 		}
 		crouching =entity.isCrouching();
 		swimAmount=entity.getSwimAmount(ageInTicks);
@@ -501,9 +541,9 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 				animateWalk(PonyAnimation.walk, swing, limbSwingAmount, 2f, 0.5F);
 			} else {
 				if (entity.isSprinting()) {
-					animateWalk(PonyAnimation.run, swing, limbSwingAmount, 1.8f, 1.0F);
+//					animateWalk(PonyAnimation.run, swing, limbSwingAmount, 1.8f, 1.0F);
 //					animateWalk(PonyAnimation.run, swing, limbSwingAmount, 1.8f, 0.25F);
-					animateWalk(PonyAnimation.walk, swing, limbSwingAmount, 2f, 0.5F);
+					animateWalk(PonyAnimation.walk, swing, limbSwingAmount, 2f, 1.0F);
 				}
 //				else {
 					animateWalk(PonyAnimation.walk, swing, limbSwingAmount, 2f, 1.0F);
@@ -525,8 +565,7 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	private void applyMovementLean(AbstractClientPlayer entity) {
 		LeanState state = leanStates.computeIfAbsent(entity,e -> new LeanState());
 
-		Vec3 movement = entity.getDeltaMovement();
-		movement = new Vec3(movement.x, 0.0, movement.z);
+		Vec3 movement = new Vec3(entity.getX() - entity.xo, 0.0, entity.getZ() - entity.zo);
 		double speed = movement.length();
 		float targetForwardLean = 0.0F;
 		float targetSideLean = 0.0F;
@@ -613,10 +652,13 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 	}
 
 	private void rotateHead(float netHeadYaw, float headPitch) {
-		netHeadYaw = Math.clamp(netHeadYaw, -30, 30);
-		headPitch = Math.clamp(headPitch, -30, 30);
+		netHeadYaw = Math.clamp(netHeadYaw, -60, 60);
+		headPitch = Math.clamp(headPitch, -60, 60);
+		float neckPitch = Math.clamp(headPitch, -5, 5);
 
 		this.head.xRot = headPitch * (Mth.PI / 180);
+		this.neck.xRot = -(headPitch * (Mth.PI / 180));
+		this.neck.xRot = neckPitch * (Mth.PI / 180);
 		this.head.yRot = netHeadYaw * (Mth.PI/180);
 	}
 

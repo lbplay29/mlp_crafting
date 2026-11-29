@@ -1,0 +1,26 @@
+{
+  "values": [
+    "mlpfrien:golden_log",
+    "mlpfrien:stripped_golden_log",
+    "mlpfrien:golden_planks",
+    "mlpfrien:golden_wood",
+    "mlpfrien:stripped_golden_wood",
+    "mlpfrien:golden_slab",
+    "mlpfrien:golden_stairs",
+    "mlpfrien:golden_fence",
+    "mlpfrien:golden_fence_gate",
+    "mlpfrien:golden_button",
+    "mlpfrien:golden_pressure_plate",
+    "mlpfrien:zap_log",
+    "mlpfrien:stripped_zap_log",
+    "mlpfrien:zap_planks",
+    "mlpfrien:zap_wood",
+    "mlpfrien:stripped_zap_wood",
+    "mlpfrien:zap_slab",
+    "mlpfrien:zap_stairs",
+    "mlpfrien:zap_fence",
+    "mlpfrien:zap_fence_gate",
+    "mlpfrien:zap_button",
+    "mlpfrien:zap_pressure_plate"
+  ]
+}

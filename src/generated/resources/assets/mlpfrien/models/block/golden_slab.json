@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "mlpfrien:block/golden_planks",
+    "side": "mlpfrien:block/golden_planks",
+    "top": "mlpfrien:block/golden_planks"
+  }
+}
