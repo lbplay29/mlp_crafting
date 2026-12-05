@@ -5,6 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
+import net.ona.mlpfrien.data.skill.PonySkills;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -32,6 +33,7 @@ public interface IItemStackExtensionMixin {
         if (!(entity instanceof Player player)) {
             return false;
         }
-        return player.getData(PonyAttachments.PONY_DATA).race() == PonyData.RACES.PEGASUS;
+        boolean control_wings = player.getData(PonyAttachments.SKILL_STATE_DATA).isActive(PonySkills.CONTROL_WINGS) && player.getData(PonyAttachments.LEVEL_DATA).skills().contains(PonySkills.CONTROL_WINGS.id());
+        return player.getData(PonyAttachments.PONY_DATA).race().canFly();
     }
 }

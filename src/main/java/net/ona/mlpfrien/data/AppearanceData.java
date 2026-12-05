@@ -8,9 +8,9 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.ArrayList;
 import java.util.List;
 
-public record AppearanceData(int maneStyle, List<Integer> colors, float wing_size, float height, int eye) {
+public record AppearanceData(int maneStyle, List<Integer> colors, float wing_size, float height, int eye, int snout) {
     public static AppearanceData defaultData() {
-        return new AppearanceData(0, List.of(0xFFF0FF, 0xF0FFFF,0xFFFFF0,0xFF00DD), 1, 1, 0);
+        return new AppearanceData(0, List.of(0xFFF0FF, 0xF0FFFF,0xFFFFF0,0xFF00DD), 1, 1, 0, 0);
     }
 
     public static final Codec<AppearanceData> CODEC =
@@ -19,7 +19,8 @@ public record AppearanceData(int maneStyle, List<Integer> colors, float wing_siz
                     Codec.list(Codec.INT).fieldOf("colors").forGetter(AppearanceData::colors),
                     Codec.FLOAT.fieldOf("wing_size").forGetter(AppearanceData::wing_size),
                     Codec.FLOAT.fieldOf("height").forGetter(AppearanceData::height),
-                    Codec.INT.fieldOf("head_size").forGetter(AppearanceData::eye)
+                    Codec.INT.fieldOf("head_size").forGetter(AppearanceData::eye),
+                    Codec.INT.fieldOf("snout").forGetter(AppearanceData::eye)
             ).apply(instance, AppearanceData::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, AppearanceData> STREAM_CODEC =
             StreamCodec.of(
@@ -31,7 +32,8 @@ public record AppearanceData(int maneStyle, List<Integer> colors, float wing_siz
                         }
                         buf.writeFloat(data.wing_size());
                         buf.writeFloat(data.height());
-                        buf.writeVarInt(data.eye);
+                        buf.writeVarInt(data.eye());
+                        buf.writeVarInt(data.snout());
                     },
                     buf -> {
                         int style = buf.readVarInt();
@@ -43,7 +45,8 @@ public record AppearanceData(int maneStyle, List<Integer> colors, float wing_siz
                         float wing_size = buf.readFloat();
                         float height = buf.readFloat();
                         int eye = buf.readVarInt();
-                        return new AppearanceData(style,colors,wing_size,height,eye);
+                        int snout = buf.readVarInt();
+                        return new AppearanceData(style,colors,wing_size,height,eye,snout);
                     }
             );
 }

@@ -112,7 +112,7 @@ public class PonyItemInHand<T extends AbstractClientPlayer, M extends PonyModel<
             }
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F*side_mult));
             poseStack.mulPose(Axis.XP.rotationDegrees(90F));
-            poseStack.translate(0F, 0.3F+(leftHand ? -0.4 : 0), -0.1F);
+            poseStack.translate(0, 0.15F, 0.2F);
             if (livingEntity.isUsingItem() && livingEntity.getUseItem()==stack) {
                 poseStack.mulPose(Axis.XP.rotationDegrees(-90F));
                 poseStack.translate(0.2F, 0.1F, leftHand ? -0.2 : -0.5);
@@ -152,7 +152,7 @@ public class PonyItemInHand<T extends AbstractClientPlayer, M extends PonyModel<
         } else {
             poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-            poseStack.translate(0,-0.1,-0.1);
+            poseStack.translate(0,0.1,-0.1);
         }
     }
 }

@@ -3,9 +3,7 @@ package net.ona.mlpfrien.network;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.*;
 import net.ona.mlpfrien.data.skill.*;
 import net.ona.mlpfrien.gui.SkillTreeGUI;
@@ -30,15 +28,20 @@ public class ServerPayloadHandler {
         player.refreshDimensions();
     }
 
-    public static void handlePegasusFlight(PegasusFlightPayload payload, IPayloadContext context) {
+    public static void handleAirDash(PegasusDashPayload payload, IPayloadContext context) {
         if (!(context.player() instanceof ServerPlayer player)) {return;}
         if (!player.getData(PonyAttachments.PONY_DATA).race().canFly()||player.onGround()||player.isPassenger()) {
             return;
         }
-
-        player.setDeltaMovement(player.getDeltaMovement().x, player.getDeltaMovement().y + 1.0D, player.getDeltaMovement().z);
-        player.hurtMarked = true;
-        if (!player.isFallFlying()) player.startFallFlying();
+        if (player.isFallFlying()) {
+            if (player.getData(PonyAttachments.LEVEL_DATA).skills().contains(PonySkills.AIR_DASH.id())) {
+                player.setDeltaMovement(player.getDeltaMovement().x + 1 * (player.getLookAngle().x), player.getDeltaMovement().y + 1 * (player.getLookAngle().y), player.getDeltaMovement().z + 1 * (player.getLookAngle().z));
+                player.hurtMarked = true;
+                if (!player.isFallFlying()) player.startFallFlying();
+            }
+        } else {
+            player.setDeltaMovement(player.getDeltaMovement().x, player.getDeltaMovement().y + 1, player.getDeltaMovement().z);
+        }
 
     }
 
@@ -53,7 +56,7 @@ public class ServerPayloadHandler {
             player.displayClientMessage(Component.literal("No spell equipped in slot "+(payload.slot()+1)), true);
             return;
         }
-        if (data.mana()>=spell.get().cost()) {
+        if (data.mana()>=spell.get().cost() || player.isCreative()) {
             SpellCaster.castSpell(player, spell.get());
         } else {
             player.displayClientMessage(Component.literal("Not enough mana!"), true);
@@ -157,7 +160,7 @@ public class ServerPayloadHandler {
 
         SkillStateData data = player.getData(PonyAttachments.SKILL_STATE_DATA);
         Set<ResourceLocation> active = new HashSet<>(data.activeModes());
-        for (PonySkills.PonySkill skill : PonySkills.getAll()) {
+        for (PonySkills.PonySkill skill : PonySkills.toggles()) {
             if (SkillManager.hasSkill(player, skill.id())) {
                 if (!active.remove(skill.id())) {
                     active.add(skill.id());
@@ -167,6 +170,7 @@ public class ServerPayloadHandler {
                 player.displayClientMessage(Component.literal(Component.translatable("skill.mlpfrien." + skill.id().getPath()).getString()+": ").append(state),true);
             }
         }
+        PonyAttributeManager.applyModifiers(player.getData(PonyAttachments.PONY_DATA),player);
 
         player.setData(PonyAttachments.SKILL_STATE_DATA, new SkillStateData(Set.copyOf(active)));
     }

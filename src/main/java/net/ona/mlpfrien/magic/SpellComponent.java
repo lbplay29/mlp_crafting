@@ -16,6 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 
 public enum SpellComponent {
 
@@ -49,7 +50,7 @@ public enum SpellComponent {
     AMPLIFY(SpellComponentType.MODIFIER) {
         @Override
         public void apply(SpellContext context) {
-            context.setPower(context.getPower()*1.25f);
+            context.setPower(context.getPower()*2f);
         }
     },
 
@@ -88,7 +89,7 @@ public enum SpellComponent {
     TOUCH(SpellComponentType.FORM) {
         @Override
         public void apply(SpellContext context) {
-            double distance = 10 * context.getPower();
+            double distance = 20 * context.getPower();
             HitResult hit = ProjectileUtil.getHitResultOnViewVector(context.getCaster(), entity -> entity.canBeHitByProjectile() && entity != context.getCaster(), distance);
             switch (hit.getType()) {
                 case ENTITY -> {

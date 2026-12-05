@@ -3,6 +3,7 @@ package net.ona.mlpfrien.gui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -55,11 +56,13 @@ public class PonyCreatorGUI extends Screen {
     private List<ColorPickerWidget> pickers = new ArrayList<>();
     private PAGES thisPage;
     private TextImageButton maneStyleButton;
+    private TextImageButton snoutButton;
     private TextImageButton eyesButton;
     private TextImageButton lastConfirm;
     private PonySlider heightSlider;
     private PonySlider wingSizeSlider;
     private final boolean notSuperficial;
+    public static Screen resumeScreen;
 
     @Override
     protected void init() {
@@ -71,7 +74,7 @@ public class PonyCreatorGUI extends Screen {
         appearanceData = player.getData(PonyAttachments.APPEARANCE_DATA);
         selectedRace = ponyData.race();
 
-        choosePage(notSuperficial ? PAGES.CREATOR : PAGES.RACE);
+        choosePage(thisPage != null ? thisPage : (notSuperficial ? PAGES.CREATOR : PAGES.RACE));
     }
     private static final WidgetSprites LETTER_SPRITES = new WidgetSprites(id("textbox_letter_gui"),id("textbox_letter_gui03"),id("textbox_letter_gui02"),
             id("textbox_letter_gui03"));
@@ -90,10 +93,24 @@ public class PonyCreatorGUI extends Screen {
         }
         thisPage=curPage;
     }
+    public static Screen takeResumeScreen() {
+        Screen screen = resumeScreen;
+        resumeScreen = null;
+        return screen;
+    }
+
+    public static void clearResumeScreen() {
+        resumeScreen = null;
+    }
 
     @Override
     public void onClose() {
-        if (notSuperficial) super.onClose();
+        if (notSuperficial) {
+            super.onClose();
+        } else {
+            resumeScreen = this;
+            Minecraft.getInstance().setScreen(new PauseScreen(true));
+        }
     }
 
     private void buildPageOne() {
@@ -125,10 +142,14 @@ public class PonyCreatorGUI extends Screen {
         maneStyleButton = new TextImageButton(this.width / 2 +60, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
             updateTextureA(player, withManeStyle(BasicUtilities
                     .loopingInt(6,appearanceData.maneStyle()),appearanceData));}, Component.literal("Mane Style: "+appearanceData.maneStyle()), this.font);
+        snoutButton = new TextImageButton(this.width / 2 -10, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
+            updateTextureA(player, withSnout(BasicUtilities
+                    .loopingInt(1,appearanceData.snout()),appearanceData));}, Component.literal("Snout: "+appearanceData.snout()), this.font);
         eyesButton = new TextImageButton(this.width / 2 +60, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
             updateTextureA(player, withEyes(BasicUtilities
                     .loopingInt(9,appearanceData.eye()),appearanceData));}, Component.literal("Eyes: "+appearanceData.eye()), this.font);
         this.addRenderableWidget(maneStyleButton);
+        this.addRenderableWidget(snoutButton);
         this.addRenderableWidget(eyesButton);
 
         heightSlider = new PonySlider(this.width / 2 -60, this.height / 2 - 100,100,20,Component.literal("Height"),
@@ -203,6 +224,8 @@ public class PonyCreatorGUI extends Screen {
         eyePicker.active = newTab==TABS.eye;
         eyesButton.visible = newTab==TABS.eye;
         eyesButton.active = newTab==TABS.eye;
+        snoutButton.visible = newTab==TABS.eye;
+        snoutButton.active = newTab==TABS.eye;
         magicPicker.visible = newTab==TABS.other && ponyData.race().canUseMagic();
         magicPicker.active = newTab==TABS.other && ponyData.race().canUseMagic();
         wingSizeSlider.visible = newTab==TABS.other && ponyData.race().canFly();
@@ -226,7 +249,7 @@ public class PonyCreatorGUI extends Screen {
                 int maxWidth = 140;
 
                 for (FormattedCharSequence line : this.font.split(raceDescription(), maxWidth)) {
-                    guiGraphics.drawString(this.font, line, this.width/2+75, textY, 0x202020,false);
+                    guiGraphics.drawString(this.font, line, this.width/2+75, textY, 0xFFFFFF,true);
                     textY += this.font.lineHeight;
                 }
             }
@@ -273,6 +296,11 @@ public class PonyCreatorGUI extends Screen {
             maneStyleButton.setMessage(Component.literal("Mane Style: "+data.maneStyle()));
             addRenderableWidget(maneStyleButton);
         }
+        if (!(snoutButton ==null)) {
+            removeWidget(snoutButton);
+            snoutButton.setMessage(Component.literal("Snout: "+data.snout()));
+            addRenderableWidget(snoutButton);
+        }
         if (!(eyesButton ==null)) {
             removeWidget(eyesButton);
             eyesButton.setMessage(Component.literal("Eyes: "+data.eye()));
@@ -294,21 +322,24 @@ public class PonyCreatorGUI extends Screen {
         return new PonyData(newRace, curData.cutieMark(),curData.discoveredCM());
     }
     public AppearanceData withManeStyle(int newStyle, AppearanceData curData) {
-        return new AppearanceData(newStyle, curData.colors(), curData.wing_size(),curData.height(),curData.eye());
+        return new AppearanceData(newStyle, curData.colors(), curData.wing_size(),curData.height(),curData.eye(),curData.snout());
+    }
+    public AppearanceData withSnout(int newSnout, AppearanceData curData) {
+        return new AppearanceData(curData.maneStyle(), curData.colors(), curData.wing_size(),curData.height(),curData.eye(),newSnout);
     }
     public AppearanceData withColor(int newColor, int index, AppearanceData curData) {
         List<Integer> newColors = curData.colors();
         newColors.set(index,newColor);
-        return new AppearanceData(curData.maneStyle(), newColors, curData.wing_size(),curData.height(),curData.eye());
+        return new AppearanceData(curData.maneStyle(), newColors, curData.wing_size(),curData.height(),curData.eye(),curData.snout());
     }
     public AppearanceData withHeight(float newHeight, AppearanceData curData) {
         player.refreshDimensions();
-        return new AppearanceData(curData.maneStyle(), curData.colors(), curData.wing_size(),newHeight,curData.eye());
+        return new AppearanceData(curData.maneStyle(), curData.colors(), curData.wing_size(),newHeight,curData.eye(),curData.snout());
     }
     public AppearanceData withWingSize(float newSize, AppearanceData curData) {
-        return new AppearanceData(curData.maneStyle(), curData.colors(), newSize,curData.height(),curData.eye());
+        return new AppearanceData(curData.maneStyle(), curData.colors(), newSize,curData.height(),curData.eye(), curData.snout());
     }
     public AppearanceData withEyes(int newEyes, AppearanceData curData) {
-        return new AppearanceData(curData.maneStyle(), curData.colors(), curData.wing_size(),curData.height(),newEyes);
+        return new AppearanceData(curData.maneStyle(), curData.colors(), curData.wing_size(),curData.height(),newEyes,curData.snout());
     }
 }

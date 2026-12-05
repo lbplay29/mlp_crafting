@@ -21,11 +21,14 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -105,6 +108,7 @@ public class PonyEvents {
                         currentData.max_mana(), currentData.level(), false));
             }
         }
+        if (timer > 0) castingTime.put(id, timer); else castingTime.remove(id);
     }
 
     @SubscribeEvent
@@ -232,7 +236,7 @@ public class PonyEvents {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void extraFortune(BlockDropsEvent event) {
+    public static void extraDrops(BlockDropsEvent event) {
         if (!(event.getBreaker() instanceof ServerPlayer player)) {return;}
         if (!SkillManager.hasSkill(player, PonySkills.EXTRA_FORTUNE.id())) {return;}
 
@@ -247,7 +251,7 @@ public class PonyEvents {
         if (!originalTool.isEmpty()) {
             fortuneTool = originalTool.copy();
         } else {
-            return;
+            fortuneTool = new ItemStack(() -> Items.DIAMOND_PICKAXE);
         }
 
         int currentFortune = fortuneTool.getEnchantmentLevel(fortune);

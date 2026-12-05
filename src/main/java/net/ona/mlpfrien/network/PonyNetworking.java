@@ -9,7 +9,7 @@ public class PonyNetworking {
         PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToServer(PonyDataPayload.TYPE, PonyDataPayload.STREAM_CODEC, ServerPayloadHandler::handlePonyData);
-        registrar.playToServer(PegasusFlightPayload.TYPE, PegasusFlightPayload.STREAM_CODEC, ServerPayloadHandler::handlePegasusFlight);
+        registrar.playToServer(PegasusDashPayload.TYPE, PegasusDashPayload.STREAM_CODEC, ServerPayloadHandler::handleAirDash);
         registrar.playToServer(SpellCastPayload.TYPE, SpellCastPayload.STREAM_CODEC, ServerPayloadHandler::handleSpellCasting);
         registrar.playToServer(CreateSpellPayload.TYPE, CreateSpellPayload.STREAM_CODEC, ServerPayloadHandler::handleCreateSpell);
         registrar.playToServer(ReplaceSpellPayload.TYPE, ReplaceSpellPayload.STREAM_CODEC, ServerPayloadHandler::handleReplaceSpell);

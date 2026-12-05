@@ -12,7 +12,7 @@ public class SpellCaster {
     public static void castSpell(ServerPlayer caster, UnicornSpell spell) {
         if (caster.getData(PonyAttachments.UNICORN_DATA).isCasting()) return;
         SpellContext context = new SpellContext(caster);
-        useMana(caster,spell.cost());
+        if (!caster.isCreative()) useMana(caster,spell.cost());
         List<SpellComponent> components = spell.componentList();
 
         for (int i = 0; i < components.size(); i++) {
@@ -37,7 +37,7 @@ public class SpellCaster {
 
         projectile.setPos(context.getCaster().getX(), context.getCaster().getEyeY(), context.getCaster().getZ());
 
-        projectile.shootFromRotation(context.getCaster(), context.getCaster().getXRot(), context.getCaster().getYRot(), 0.0F, 1.5F, 0.0F);
+        projectile.shootFromRotation(context.getCaster(), context.getCaster().getXRot(), context.getCaster().getYRot(), 0.0F, 1.5f*context.getPower(), 0.0F);
 
         context.getCaster().level().addFreshEntity(projectile);
     }
@@ -49,7 +49,7 @@ public class SpellCaster {
 
             if (component == SpellComponent.WAIT) {
                 List<SpellComponent> remaining = components.subList(i + 1, components.size());
-                DelayedSpellManager.schedule(20,context,remaining);
+                DelayedSpellManager.schedule(Math.round(20*context.getPower()),context,remaining);
                 return;
             }
 

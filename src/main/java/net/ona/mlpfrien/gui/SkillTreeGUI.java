@@ -46,6 +46,7 @@ public class SkillTreeGUI extends Screen {
     private int treeOriginX;
     private int treeOriginY;
     private final int NODE_SIZE = 18;
+    private int selectedTree = 0;
 
     @Override
     protected void init() {
@@ -56,7 +57,15 @@ public class SkillTreeGUI extends Screen {
 
         availableTrees = SkillTrees.getAll().stream().filter(skillTree -> skillTree.isAvailable(ponyData)).toList();
         if (!availableTrees.isEmpty()) {
-            tree = availableTrees.getFirst();
+            if (availableTrees.size() > 1) {
+                this.addRenderableWidget(new TextImageButton(this.width / 2 -200, this.height / 2 + 35, 56, 29, CONFIRM_SPRITES, button -> {
+                    selectedTree = 0;tree = availableTrees.get(selectedTree);}, Component.literal("C. Mark"), this.font));
+                this.addRenderableWidget(new TextImageButton(this.width / 2 -200, this.height / 2, 56, 29, CONFIRM_SPRITES, button -> {
+                    selectedTree = 1;tree = availableTrees.get(selectedTree);}, Component.literal("Race"), this.font));
+                tree = availableTrees.get(selectedTree);
+            } else {
+                tree = availableTrees.getFirst();
+            }
         }
         this.addRenderableWidget(new TextImageButton(this.width / 2 -145, this.height / 2 + 100, 56, 29, CONFIRM_SPRITES, button -> {
             Minecraft.getInstance().setScreen(new PonyInfoGUI());}, Component.literal("Back"), this.font));

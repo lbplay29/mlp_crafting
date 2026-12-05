@@ -20,9 +20,10 @@ public record UnicornSpell(String name, List<SpellComponent> componentList, floa
                 case SELF, WAIT -> cost ++;
                 case PROJECTILE, TOUCH, DAMAGE, HEAL, FIRE -> cost+=2;
                 case TELEPORT -> cost+=3;
-                case EXPLODE, AMPLIFY -> cost+=4;
+                case EXPLODE -> cost+=4;
+                case AMPLIFY -> cost*=1.5f;
             }
-            cost*=1.1f;
+            cost*=1.25f;
         }
         return cost;
     }

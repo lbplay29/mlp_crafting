@@ -86,8 +86,8 @@ public class AppleLeavesBlock extends LeavesBlock implements BonemealableBlock {
 
     private void harvest(BlockState state, Level level, BlockPos pos) {
         if (level.isClientSide) {return;}
-        int apples = 1 + level.random.nextInt(2);
-        popResource(level, pos, new ItemStack(apple.get(), apples*yield));
+        int apples = level.random.nextInt(2);
+        popResource(level, pos, new ItemStack(apple.get(), apples*(yield/2)));
 
         level.setBlock(pos, state.setValue(AGE, 0), Block.UPDATE_ALL);
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
