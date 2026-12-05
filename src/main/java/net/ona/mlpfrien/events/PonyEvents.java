@@ -15,6 +15,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
@@ -37,6 +40,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
@@ -109,6 +113,18 @@ public class PonyEvents {
             }
         }
         if (timer > 0) castingTime.put(id, timer); else castingTime.remove(id);
+    }
+
+    @SubscribeEvent
+    public static void onDamage(LivingDamageEvent.Pre event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+
+        if (player.getData(PonyAttachments.LEVEL_DATA).skills().contains(PonySkills.FLIGHT_DAMAGE.id())) {
+            if (event.getSource().is(DamageTypes.FLY_INTO_WALL) || event.getSource().is(DamageTypes.FALL)) {
+                event.setNewDamage(event.getOriginalDamage()/2);
+            }
+        }
+
     }
 
     @SubscribeEvent

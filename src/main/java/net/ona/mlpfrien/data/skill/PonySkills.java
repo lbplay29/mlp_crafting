@@ -74,7 +74,7 @@ public final class PonySkills {
             id("skills/flight_damage")));
     public static final PonySkill CONTROL_WINGS = register(new PonySkill(id("flight_control"),
             Component.translatable("skill.mlpfrien.flight_control"),
-            Component.translatable("skill.mlpfrien.flight_control.description"),
+            Component.translatable( "skill.mlpfrien.flight_control.description"),
             id("skills/flight_control")));
 
 

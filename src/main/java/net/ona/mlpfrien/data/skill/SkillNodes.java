@@ -47,14 +47,14 @@ public class SkillNodes {
 
     public static final SkillNode ROOT_PEGASUS = registerNode(new SkillNode(id("pegasus/root"),
             PonySkills.ROOT_PEGASUS.id(), List.of(), List.of(), 0, 0, 0));
-    public static final SkillNode CONTROL_WINGS = registerNode(new SkillNode(id("pegasus/flight_control"),
-            PonySkills.CONTROL_WINGS.id(), List.of(ROOT_PEGASUS.id()), List.of(), 0, 50, 2));
-    public static final SkillNode STRONG_WINGS = registerNode(new SkillNode(id("pegasus/flight_speed"),
-            PonySkills.STRONG_WINGS.id(), List.of(CONTROL_WINGS.id()), List.of(), 50, 100, 2));
     public static final SkillNode FLIGHT_DAMAGE = registerNode(new SkillNode(id("pegasus/flight_damage"),
-            PonySkills.FLIGHT_DAMAGE.id(), List.of(STRONG_WINGS.id()), List.of(), 50, 150, 2));
+            PonySkills.FLIGHT_DAMAGE.id(), List.of(ROOT_PEGASUS.id()), List.of(), 0, 50, 2));
+    public static final SkillNode STRONG_WINGS = registerNode(new SkillNode(id("pegasus/flight_speed"),
+            PonySkills.STRONG_WINGS.id(), List.of(FLIGHT_DAMAGE.id()), List.of(), 50, 100, 2));
+    public static final SkillNode CONTROL_WINGS = registerNode(new SkillNode(id("pegasus/flight_control"),
+            PonySkills.CONTROL_WINGS.id(), List.of(STRONG_WINGS.id()), List.of(), 50, 150, 4));
     public static final SkillNode AIR_DASH = registerNode(new SkillNode(id("pegasus/air_dash"),
-            PonySkills.AIR_DASH.id(), List.of(CONTROL_WINGS.id()), List.of(), -50, 100, 4));
+            PonySkills.AIR_DASH.id(), List.of(FLIGHT_DAMAGE.id()), List.of(), -50, 100, 4));
 
     private static SkillNode registerNode(SkillNode skill) {
         SKILL_NODES.put(skill.id(), skill);

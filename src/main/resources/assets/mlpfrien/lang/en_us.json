@@ -78,5 +78,15 @@
   "skill.mlpfrien.extra_fortune.description": "You get extra drops from blocks, stacks with enchantments",
   "skill.mlpfrien.high_vision": "Dark Vision",
   "skill.mlpfrien.high_vision.description": "You can see in the dark, toggleable with the Primary Ability key",
-  "creator.mark.desc": "What do you like to do most, out of these options, in Minecraft?"
+  "creator.mark.desc": "What do you like to do most, out of these options, in Minecraft?",
+  "skill.mlpfrien.root_pegasus": "Pegasus",
+  "skill.mlpfrien.root_pegasus.description": "With a light frame and wings, you soar through the skies",
+  "skill.mlpfrien.air_dash": "Air Dash",
+  "skill.mlpfrien.air_dash.description": "With your primary racial skill, gain a quick boost in speed",
+  "skill.mlpfrien.flight_speed": "Fast Wings",
+  "skill.mlpfrien.flight_speed.description": "Your speed limit is increased",
+  "skill.mlpfrien.flight_damage": "Tough Wings",
+  "skill.mlpfrien.flight_damage.description": "Damage taken by hitting walls or falling is halved",
+  "skill.mlpfrien.flight_control": "Wing Control",
+  "skill.mlpfrien.flight_control.description": "You can use creative flight other than normal elytra"
 }
