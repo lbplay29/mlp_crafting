@@ -39,9 +39,9 @@ public class SkillTrees {
             List.of(SkillNodes.ROOT_CM_M.id(), SkillNodes.HIGH_VISION.id(),SkillNodes.FAST_MINING.id(),SkillNodes.EXTRA_FORTUNE.id())));
 
     public static final SkillTree PEGASUS = registerTree(new SkillTree(id("pegasus"),
-            Component.translatable("skill_tree.mlpfrien.pegasus"), id("textures/gui/skill_tree/pegasus.png"),
-            pony -> false,
-            List.of(SkillNodes.AIR_DASH_NODE.id(), SkillNodes.STRONG_WINGS_NODE.id(), SkillNodes.ROOT_PEGASUS.id())));
+            Component.translatable("skill_tree.mlpfrien.pegasus"), id("textures/gui/skill_tree/root_pegasus.png"),
+            pony -> pony.race() == PonyData.RACES.PEGASUS,
+            List.of(SkillNodes.AIR_DASH.id(), SkillNodes.CONTROL_WINGS.id(), SkillNodes.FLIGHT_DAMAGE.id(), SkillNodes.STRONG_WINGS.id(), SkillNodes.ROOT_PEGASUS.id())));
 
     private static SkillTree registerTree(SkillTree skill) {
         SKILL_TREES.put(skill.id(), skill);

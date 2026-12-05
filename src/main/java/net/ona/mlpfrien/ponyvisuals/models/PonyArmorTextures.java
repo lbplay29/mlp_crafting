@@ -2,7 +2,9 @@ package net.ona.mlpfrien.ponyvisuals.models;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -21,6 +23,7 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID, value = Dist.CLIENT)
@@ -45,13 +48,41 @@ public final class PonyArmorTextures {
 
     private static final ResourceLocation FAILED = ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "pony_armor/failed");
     private static final Map<String, ResourceLocation> CACHE = new HashMap<>();
+    private static final Map<ResourceLocation, RenderType> DECAL_TYPES = new HashMap<>();
 
+    /**
+     * The pony-layout version of an armor texture for this slot, or null if it can't be converted
+     * (missing file, not a 2:1 humanoid armor texture, or nothing to show for this slot).
+     * Call on the render thread.
+     */
     @Nullable
     public static ResourceLocation get(ResourceLocation source, EquipmentSlot slot) {
-        String key = slot.getName() + "|" + source;
+        return cached(slot.getName() + "|" + source, () -> convertFile(source, slot));
+    }
+
+    /**
+     * The pony-layout version of an armor trim sprite (from the armor trims atlas) for this slot.
+     * Trim sprites use the same humanoid layout as armor textures, so they convert the same way.
+     */
+    @Nullable
+    public static ResourceLocation getTrim(TextureAtlasSprite sprite, EquipmentSlot slot) {
+        ResourceLocation name = sprite.contents().name();
+        return cached(slot.getName() + "|trim|" + name,
+                () -> convertAndUpload(sprite.contents().getOriginalImage(), "trim/" + name.getNamespace() + "/" + name.getPath(), name, slot));
+    }
+
+    /** Render type for a converted trim texture. Decal trims (e.g. the "coast" pattern overlays) need their own. */
+    public static RenderType trimRenderType(ResourceLocation ponyTrimTexture, boolean decal) {
+        if (!decal) return RenderType.armorCutoutNoCull(ponyTrimTexture);
+        // createArmorDecalCutoutNoCull isn't cached by vanilla, so keep one per texture.
+        return DECAL_TYPES.computeIfAbsent(ponyTrimTexture, RenderType::createArmorDecalCutoutNoCull);
+    }
+
+    @Nullable
+    private static ResourceLocation cached(String key, Supplier<ResourceLocation> converter) {
         ResourceLocation cached = CACHE.get(key);
         if (cached == null) {
-            ResourceLocation converted = convertAndUpload(source, slot);
+            ResourceLocation converted = converter.get();
             cached = converted != null ? converted : FAILED;
             CACHE.put(key, cached);
         }
@@ -69,28 +100,34 @@ public final class PonyArmorTextures {
             if (location != FAILED) textures.release(location);
         }
         CACHE.clear();
+        DECAL_TYPES.clear();
     }
 
     @Nullable
-    private static ResourceLocation convertAndUpload(ResourceLocation source, EquipmentSlot slot) {
+    private static ResourceLocation convertFile(ResourceLocation source, EquipmentSlot slot) {
         Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(source);
         if (resource.isEmpty()) {
             MyLittlePonyCraftingFriends.LOGGER.warn("Pony armor: texture {} not found", source);
             return null;
         }
-        Img converted;
         try (InputStream in = resource.get().open(); NativeImage image = NativeImage.read(in)) {
-            int w = image.getWidth();
-            int h = image.getHeight();
-            if (w < 64 || w % 64 != 0 || w != h * 2) {
-                MyLittlePonyCraftingFriends.LOGGER.warn("Pony armor: {} is {}x{}, not a humanoid armor texture (64x32 or a multiple)", source, w, h);
-                return null;
-            }
-            converted = convert(Img.from(image), w / 64, slot);
+            return convertAndUpload(image, source.getNamespace() + "/" + source.getPath(), source, slot);
         } catch (IOException e) {
             MyLittlePonyCraftingFriends.LOGGER.warn("Pony armor: couldn't read {}", source, e);
             return null;
         }
+    }
+
+    /** Converts {@code image} (not closed here) and registers the result as a texture. */
+    @Nullable
+    private static ResourceLocation convertAndUpload(NativeImage image, String outputPath, Object debugName, EquipmentSlot slot) {
+        int w = image.getWidth();
+        int h = image.getHeight();
+        if (w < 64 || w % 64 != 0 || w != h * 2) {
+            MyLittlePonyCraftingFriends.LOGGER.warn("Pony armor: {} is {}x{}, not a humanoid armor texture (64x32 or a multiple)", debugName, w, h);
+            return null;
+        }
+        Img converted = convert(Img.from(image), w / 64, slot);
         if (converted.isEmpty()) return null;
 
         NativeImage out = new NativeImage(converted.w, converted.h, true);
@@ -100,7 +137,7 @@ public final class PonyArmorTextures {
             }
         }
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,
-                "pony_armor/" + slot.getName() + "/" + source.getNamespace() + "/" + source.getPath());
+                "pony_armor/" + slot.getName() + "/" + outputPath);
         Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(out));
         return location;
     }

@@ -10,6 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.common.data.internal.NeoForgeAdvancementProvider;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.skill.PonySkills;
 
@@ -33,7 +35,8 @@ public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
                 ,-4, AttributeModifier.Operation.ADD_VALUE,null))),
         PEGASUS(false,true,List.of(new AttModifiers(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"peg_speed")
                 ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"peg_health")
-                ,-2, AttributeModifier.Operation.ADD_VALUE,null)));
+                ,-2, AttributeModifier.Operation.ADD_VALUE,null),new AttModifiers(NeoForgeMod.CREATIVE_FLIGHT,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"peg_c_flight")
+                ,1, AttributeModifier.Operation.ADD_VALUE,PonySkills.CONTROL_WINGS)));
 
         private final boolean canUseMagic;
         private final boolean canFly;
@@ -52,13 +55,13 @@ public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
         ERROR(List.of()),
         BLANK(List.of()),
         BUILDING(List.of(new AttModifiers(Attributes.BLOCK_INTERACTION_RANGE,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"building_range")
-                ,3, AttributeModifier.Operation.ADD_VALUE,PonySkills.HIGH_RANGE.id()))),
+                ,3, AttributeModifier.Operation.ADD_VALUE,PonySkills.HIGH_RANGE))),
         MINING(List.of(new AttModifiers(Attributes.BLOCK_BREAK_SPEED,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"mining_break")
-                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.FAST_MINING.id()))),
+                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.FAST_MINING))),
         EXPLORING(List.of(new AttModifiers(Attributes.SAFE_FALL_DISTANCE,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
-                ,10, AttributeModifier.Operation.ADD_VALUE,PonySkills.FALL_RESIST.id()),new AttModifiers(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
-                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_SPEED.id()),new AttModifiers(Attributes.JUMP_STRENGTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
-                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_JUMP.id())));
+                ,10, AttributeModifier.Operation.ADD_VALUE,PonySkills.FALL_RESIST),new AttModifiers(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
+                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_SPEED),new AttModifiers(Attributes.JUMP_STRENGTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
+                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_JUMP)));
 
         private final List<AttModifiers> cutieModifiers;
         CUTIE_MARKS(List<AttModifiers> raceModifiers) {
@@ -66,7 +69,7 @@ public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
         }
         public List<AttModifiers> getCutieModifiers() {return cutieModifiers;}
     }
-    public record AttModifiers(Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation operation, @Nullable ResourceLocation skill){}
+    public record AttModifiers(Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation operation, @Nullable PonySkills.PonySkill skill){}
 
     public static final StreamCodec<RegistryFriendlyByteBuf, Integer> FRIENDLY_VAR_INT = StreamCodec.of(ByteBufCodecs.VAR_INT::encode, ByteBufCodecs.VAR_INT::decode);
 

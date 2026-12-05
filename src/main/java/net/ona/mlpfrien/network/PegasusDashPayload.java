@@ -6,11 +6,11 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 
-public record PegasusFlightPayload() implements CustomPacketPayload {
+public record PegasusDashPayload() implements CustomPacketPayload {
 
-    public static final Type<PegasusFlightPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "pegasus_flight"));
+    public static final Type<PegasusDashPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "pegasus_flight"));
 
-    public static final StreamCodec<ByteBuf, PegasusFlightPayload> STREAM_CODEC = StreamCodec.unit(new PegasusFlightPayload());
+    public static final StreamCodec<ByteBuf, PegasusDashPayload> STREAM_CODEC = StreamCodec.unit(new PegasusDashPayload());
 
     @Override
     public Type<? extends CustomPacketPayload> type() {return TYPE;}

@@ -5,6 +5,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
+import net.ona.mlpfrien.data.skill.PonySkills;
 import net.ona.mlpfrien.data.skill.SkillManager;
 
 import java.util.List;
@@ -20,8 +21,18 @@ public class PonyAttributeManager {
             }
             List<PonyData.AttModifiers> modifiers = data.race().getRaceModifiers();
             for (PonyData.AttModifiers modifier : modifiers) {
-                Objects.requireNonNull(player.getAttribute(modifier.attribute())).addPermanentModifier(new AttributeModifier(modifier.id(), modifier.amount(), modifier.operation()));
+                AttributeModifier attributeModifier = new AttributeModifier(modifier.id(), modifier.amount(), modifier.operation());
+                if (modifier.skill()==null) {
+                    Objects.requireNonNull(player.getAttribute(modifier.attribute())).addPermanentModifier(
+                            attributeModifier);
+                } else if (SkillManager.hasSkill(player,modifier.skill().id())) {
+                    if (!PonySkills.toggles().contains(modifier.skill()) || player.getData(PonyAttachments.SKILL_STATE_DATA).isActive(modifier.skill())) {
+                        Objects.requireNonNull(player.getAttribute(modifier.attribute())).addPermanentModifier(
+                                attributeModifier);
+                    }
+                }
             }
+
             for (PonyData.CUTIE_MARKS cutieMark : PonyData.CUTIE_MARKS.values()) {
                 List<PonyData.AttModifiers> modifiers2 = cutieMark.getCutieModifiers();
                 for (PonyData.AttModifiers modifier : modifiers2) {
@@ -30,9 +41,15 @@ public class PonyAttributeManager {
             }
             List<PonyData.AttModifiers> modifiers2 = data.cutieMark().getCutieModifiers();
             for (PonyData.AttModifiers modifier : modifiers2) {
-                if (modifier.skill()==null || SkillManager.hasSkill(player,modifier.skill())) {
+                AttributeModifier attributeModifier = new AttributeModifier(modifier.id(), modifier.amount(), modifier.operation());
+                if (modifier.skill()==null) {
                     Objects.requireNonNull(player.getAttribute(modifier.attribute())).addPermanentModifier(
-                            new AttributeModifier(modifier.id(), modifier.amount(), modifier.operation()));
+                            attributeModifier);
+                } else if (SkillManager.hasSkill(player,modifier.skill().id())) {
+                    if (!PonySkills.toggles().contains(modifier.skill()) || player.getData(PonyAttachments.SKILL_STATE_DATA).isActive(modifier.skill())) {
+                        Objects.requireNonNull(player.getAttribute(modifier.attribute())).addPermanentModifier(
+                                attributeModifier);
+                    }
                 }
             }
     }

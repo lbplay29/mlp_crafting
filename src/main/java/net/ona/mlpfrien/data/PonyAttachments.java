@@ -35,5 +35,6 @@ public class PonyAttachments {
     public static final Supplier<AttachmentType<SkillStateData>> SKILL_STATE_DATA = ATTACHMENT_TYPES.register("skill_state_data",()-> AttachmentType.builder(SkillStateData::defaultData)
             .serialize(SkillStateData.CODEC)
             .sync(SkillStateData.STREAM_CODEC)
+            .copyOnDeath()
             .build());
 }

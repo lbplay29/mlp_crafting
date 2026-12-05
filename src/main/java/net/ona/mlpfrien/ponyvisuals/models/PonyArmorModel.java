@@ -51,7 +51,7 @@ public class PonyArmorModel {
     public static boolean wearsArmor(LivingEntity entity, EquipmentSlot slot) {
         ItemStack stack = entity.getItemBySlot(slot);
 //        return head.visible;
-        return stack.getItem() instanceof ArmorItem armor && armor.getEquipmentSlot() == slot;
+        return !stack.isEmpty();
     }
 
     public static LayerDefinition createInnerLayer() {

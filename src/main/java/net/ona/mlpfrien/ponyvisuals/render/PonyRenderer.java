@@ -29,6 +29,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.ona.mlpfrien.ponyvisuals.HornAuraLayer;
 import net.ona.mlpfrien.ponyvisuals.models.PonyArmorLayer;
+import net.ona.mlpfrien.ponyvisuals.models.PonyElytraLayer;
+import net.ona.mlpfrien.ponyvisuals.models.PonyHeadLayer;
 import net.ona.mlpfrien.ponyvisuals.models.PonyModel;
 import org.jetbrains.annotations.NotNull;
 
@@ -41,6 +43,8 @@ public class PonyRenderer extends LivingEntityRenderer<AbstractClientPlayer, Pon
         this.addLayer(new PonyItemInHand<>(this,context.getItemInHandRenderer()));
         this.addLayer(new HornAuraLayer<>(this));
         this.addLayer(new PonyArmorLayer<>(this, context));
+        this.addLayer(new PonyHeadLayer<>(this, context));
+        this.addLayer(new PonyElytraLayer<>(this, context));
     }
     public void render(AbstractClientPlayer entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPonyEvent.Pre(entity, this, partialTicks, poseStack, buffer, packedLight)).isCanceled()) return;

@@ -22,6 +22,6 @@ public class TextImageButton extends ImageButton {
         int textX = getX() + (getWidth() - font.width(getMessage())) / 2;
         int textY = getY() + (getHeight() - font.lineHeight) / 2;
 
-        guiGraphics.drawString(font, getMessage(), textX+1, textY, 0x202020, false);
+        guiGraphics.drawString(font, getMessage(), textX+1, textY, 0xFFFFFF, true);
     }
 }

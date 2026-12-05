@@ -1,6 +1,7 @@
 package net.ona.mlpfrien.gui;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -91,6 +92,9 @@ public class SpellManagerGUI extends Screen {
     }
 
     @Override
+    public boolean isPauseScreen() {return false;}
+
+    @Override
     protected void init() {
         super.init();
         player = Minecraft.getInstance().player;
@@ -124,6 +128,13 @@ public class SpellManagerGUI extends Screen {
         addRenderableWidget(createButton);
         this.addRenderableWidget(new TextImageButton(this.width / 2 -145, this.height / 2 + 100, 56, 29, CONFIRM_SPRITES, button -> {
             Minecraft.getInstance().setScreen(new PonyInfoGUI());}, Component.literal("Back"), this.font));
+    }
+
+    @Override
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+
+        guiGraphics.drawString(this.font,"yo mama",this.width/2-150, this.height/2-80,0xFFFFFF);
     }
 
     public void assignSpell(int spellIndex) {

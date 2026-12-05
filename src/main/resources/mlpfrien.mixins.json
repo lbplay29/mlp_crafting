@@ -5,7 +5,9 @@
   "mixins": [
     "BlockLootSubProviderMixin",
     "IItemStackExtensionMixin",
+    "ItemMixin",
     "OverworldBiomeBuilderMixin",
+    "PlayerMixin",
     "VanillaRegistriesMixin"
   ],
   "injectors": {
@@ -15,7 +17,9 @@
     "requireAnnotations": true
   },
   "client": [
-    "PlayerRendererMixin",
-    "ItemInHandRendererMixin"
+    "ItemInHandRendererMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "PlayerRendererMixin"
   ]
 }

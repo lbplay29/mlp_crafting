@@ -57,17 +57,26 @@ public final class PonySkills {
 
 
     public static final PonySkill ROOT_PEGASUS = register(new PonySkill(id("root_pegasus"),
-            Component.translatable("skill.mlpfrien.air_dash"),
-            Component.translatable("skill.mlpfrien.air_dash.description"),
+            Component.translatable("skill.mlpfrien.root_pegasus"),
+            Component.translatable("skill.mlpfrien.root_pegasus.description"),
             id("skills/root_pegasus")));
     public static final PonySkill AIR_DASH = register(new PonySkill(id("air_dash"),
             Component.translatable("skill.mlpfrien.air_dash"),
             Component.translatable("skill.mlpfrien.air_dash.description"),
             id("skills/air_dash")));
-    public static final PonySkill STRONG_WINGS = register(new PonySkill(id("air_dash"),
-            Component.translatable("skill.mlpfrien.air_dash"),
-            Component.translatable("skill.mlpfrien.air_dash.description"),
-            id("skills/air_dash")));
+    public static final PonySkill STRONG_WINGS = register(new PonySkill(id("flight_speed"),
+            Component.translatable("skill.mlpfrien.flight_speed"),
+            Component.translatable("skill.mlpfrien.flight_speed.description"),
+            id("skills/flight_speed")));
+    public static final PonySkill FLIGHT_DAMAGE = register(new PonySkill(id("flight_damage"),
+            Component.translatable("skill.mlpfrien.flight_damage"),
+            Component.translatable("skill.mlpfrien.flight_damage.description"),
+            id("skills/flight_damage")));
+    public static final PonySkill CONTROL_WINGS = register(new PonySkill(id("flight_control"),
+            Component.translatable("skill.mlpfrien.flight_control"),
+            Component.translatable("skill.mlpfrien.flight_control.description"),
+            id("skills/flight_control")));
+
 
     private static PonySkill register(PonySkill skill) {
         SKILLS.put(skill.id(), skill);
@@ -81,4 +90,5 @@ public final class PonySkills {
     public static Collection<PonySkill> getAll() {
         return SKILLS.values();
     }
+    public static List<PonySkill> toggles() { return List.of(HIGH_VISION,REPLACING);}
 }

@@ -3,14 +3,12 @@ package net.ona.mlpfrien.events;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemColor;
-import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.FoliageColor;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -23,7 +21,7 @@ import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.init.PonyBlocks;
 import net.ona.mlpfrien.init.PonyEntities;
 import net.ona.mlpfrien.magic.ManaHud;
-import net.ona.mlpfrien.network.PegasusFlightPayload;
+import net.ona.mlpfrien.network.PegasusDashPayload;
 import net.ona.mlpfrien.network.PonyDataPayload;
 import net.ona.mlpfrien.network.SpellCastPayload;
 import net.ona.mlpfrien.gui.PonyCreatorGUI;
@@ -86,26 +84,42 @@ public class PonyClientEvents {
                 Minecraft.getInstance().setScreen(new PonyInfoGUI());
             }
         }
-        if (ABILITY.consumeClick()) {
-            PacketDistributor.sendToServer(new SpellCastPayload(0));
-        } else if (ABILITY_TWO.consumeClick()) {
-            PacketDistributor.sendToServer(new SpellCastPayload(1));
-        }
         if (ABILITY_THREE.consumeClick()) {
             PacketDistributor.sendToServer(new ToggleReplacingPayload(player.getData(PonyAttachments.SKILL_STATE_DATA)));
         }
-        if (player.getData(PonyAttachments.PONY_DATA).race() == PonyData.RACES.PEGASUS) {
-            boolean jumpDown = ABILITY.isDown();
+        if (player.getData(PonyAttachments.PONY_DATA).race().canFly()) {
+            boolean jumpDown = ABILITY.isDown() || Minecraft.getInstance().options.keyJump.isDown();
+
             if (player.verticalCollisionBelow) {
                 flightArmed = false;
             } else if (!jumpDown) {
                 flightArmed= true;
             }
             if (flightArmed && !wasJumping && jumpDown && cooldown<=0 && !player.isInWater()) {
-                PacketDistributor.sendToServer(new PegasusFlightPayload());
-                cooldown = 60;
+                if (jumpDown == ABILITY.isDown()) {
+                    PacketDistributor.sendToServer(new PegasusDashPayload());
+                    cooldown = 60;
+                }
             }
             wasJumping = jumpDown;
+            if (player.isFallFlying()) {
+                if (player.getAbilities().flying) {
+                    player.causeFoodExhaustion(0.1f);
+                }
+                player.causeFoodExhaustion(0.1f);
+                if (Minecraft.getInstance().options.keyUp.isDown()) {
+                    player.setDeltaMovement(Math.clamp(player.getDeltaMovement().x + 0.05 * (player.getLookAngle().x),-1,1),
+                            Math.clamp(player.getDeltaMovement().y + 0.05 * (player.getLookAngle().y),-1,1),
+                            Math.clamp(player.getDeltaMovement().z + 0.05 * (player.getLookAngle().z),-1,1));
+                }
+            }
+        }
+        if (player.getData(PonyAttachments.PONY_DATA).race().canUseMagic()) {
+            if (ABILITY.consumeClick()) {
+                PacketDistributor.sendToServer(new SpellCastPayload(0));
+            } else if (ABILITY_TWO.consumeClick()) {
+                PacketDistributor.sendToServer(new SpellCastPayload(1));
+            }
         }
         if (cooldown>0) {
             cooldown--;

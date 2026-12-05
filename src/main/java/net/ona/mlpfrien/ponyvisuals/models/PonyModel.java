@@ -520,6 +520,8 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		for (int i=0;i<this.maneStyles;i++) {
 			this.hairs.getChild("hair_"+i).visible= dataA.maneStyle() == i && !hasHelmet(entity);
 		}
+		this.large.visible = dataA.snout() == 1;
+
 		crouching =entity.isCrouching();
 		swimAmount=entity.getSwimAmount(ageInTicks);
 		groundTickCount =groundTick(entity, groundTickCount);
@@ -641,38 +643,28 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		}
 	}
 
-	private void switchHandState(int played,int ageInTicks) {
-		for (int i = 0; i < states.size();i++) {
-			if (i==played && states.get(i).getAccumulatedTime()<40) {
-				states.get(i).startIfStopped(ageInTicks);
-			} else {
-				states.get(i).stop();
-			}
-		}
-	}
+//	private void switchHandState(int played,int ageInTicks) {
+//		for (int i = 0; i < states.size();i++) {
+//			if (i==played && states.get(i).getAccumulatedTime()<40) {
+//				states.get(i).startIfStopped(ageInTicks);
+//			} else {
+//				states.get(i).stop();
+//			}
+//		}
+//	}
 
 	private void rotateHead(float netHeadYaw, float headPitch) {
 		netHeadYaw = Math.clamp(netHeadYaw, -60, 60);
 		headPitch = Math.clamp(headPitch, -60, 60);
-		float neckPitch = Math.clamp(headPitch, -5, 5);
+		float neckPitch = Math.clamp(headPitch, -5, 40) -headPitch;
 
 		this.head.xRot = headPitch * (Mth.PI / 180);
-		this.neck.xRot = -(headPitch * (Mth.PI / 180));
 		this.neck.xRot = neckPitch * (Mth.PI / 180);
 		this.head.yRot = netHeadYaw * (Mth.PI/180);
 	}
 
-	private AnimationState playingHand() {
-        for (AnimationState state : states) {
-            if (state.isStarted()) {
-                return state;
-            }
-        }
-		return new AnimationState();
-	}
-
 	private PonyAnimationLogic getDesiredAnimation(AbstractClientPlayer player) {
-		if (player.isFallFlying()) {
+		if (player.isFallFlying() || player.getAbilities().flying) {
 			return PonyAnimationLogic.FLY;
 		}
 
@@ -692,85 +684,85 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 		return PonyAnimationLogic.IDLE;
 	}
 
-	private static HumanoidModel.ArmPose getArmPose(AbstractClientPlayer player, InteractionHand hand) {
-		ItemStack itemstack = player.getItemInHand(hand);
-		if (itemstack.isEmpty()) {
-			return HumanoidModel.ArmPose.EMPTY;
-		} else {
-			if (player.getUsedItemHand() == hand && player.getUseItemRemainingTicks() > 0) {
-				UseAnim useanim = itemstack.getUseAnimation();
-				if (useanim == UseAnim.BLOCK) {
-					return HumanoidModel.ArmPose.BLOCK;
-				}
-				if (useanim == UseAnim.BOW) {
-					return HumanoidModel.ArmPose.BOW_AND_ARROW;
-				}
-				if (useanim == UseAnim.SPEAR) {
-					return HumanoidModel.ArmPose.THROW_SPEAR;
-				}
-				if (useanim == UseAnim.CROSSBOW && hand == player.getUsedItemHand()) {
-					return HumanoidModel.ArmPose.CROSSBOW_CHARGE;
-				}
-				if (useanim == UseAnim.SPYGLASS) {
-					return HumanoidModel.ArmPose.SPYGLASS;
-				}
-				if (useanim == UseAnim.TOOT_HORN) {
-					return HumanoidModel.ArmPose.TOOT_HORN;
-				}
-				if (useanim == UseAnim.BRUSH) {
-					return HumanoidModel.ArmPose.BRUSH;
-				}
-			} else if (!player.swinging && itemstack.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(itemstack)) {
-				return HumanoidModel.ArmPose.CROSSBOW_HOLD;
-			}
-			HumanoidModel.ArmPose forgeArmPose = net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(itemstack).getArmPose(player, hand, itemstack);
-			if (forgeArmPose != null) return forgeArmPose;
-			return HumanoidModel.ArmPose.ITEM;
-		}
-	}
-
-	private void itemPoses(AbstractClientPlayer entity, float ageInTicks) {
-		if (entity.swingingArm==InteractionHand.MAIN_HAND) {
-			switch (getArmPose(entity, entity.swingingArm)) {
-				case ITEM -> {
-					switchHandState(0, (int) ageInTicks);
-					armAnimation = PonyAnimation.item;
-				}
-				case BLOCK -> {
-					switchHandState(1, (int) ageInTicks);
-					armAnimation = PonyAnimation.block;
-				}
-				case BOW_AND_ARROW -> {
-					switchHandState(2, (int) ageInTicks);
-					armAnimation = PonyAnimation.bow;
-				}
-				case THROW_SPEAR -> {
-					switchHandState(3, (int) ageInTicks);
-					armAnimation = PonyAnimation.throw_spear;
-				}
-				case CROSSBOW_CHARGE -> {
-					switchHandState(4, (int) ageInTicks);
-					armAnimation = PonyAnimation.crossbow_charge;
-				}
-				case CROSSBOW_HOLD -> {
-					switchHandState(5, (int) ageInTicks);
-					armAnimation = PonyAnimation.crossbow_hold;
-				}
-				case SPYGLASS -> {
-					switchHandState(6, (int) ageInTicks);
-					armAnimation = PonyAnimation.spyglass;
-				}
-				case TOOT_HORN -> {
-					switchHandState(7, (int) ageInTicks);
-					armAnimation = PonyAnimation.toot_horn;
-				}
-				case BRUSH -> {
-					switchHandState(8, (int) ageInTicks);
-					armAnimation = PonyAnimation.brush;
-				}
-			}
-		}
-	}
+//	private static HumanoidModel.ArmPose getArmPose(AbstractClientPlayer player, InteractionHand hand) {
+//		ItemStack itemstack = player.getItemInHand(hand);
+//		if (itemstack.isEmpty()) {
+//			return HumanoidModel.ArmPose.EMPTY;
+//		} else {
+//			if (player.getUsedItemHand() == hand && player.getUseItemRemainingTicks() > 0) {
+//				UseAnim useanim = itemstack.getUseAnimation();
+//				if (useanim == UseAnim.BLOCK) {
+//					return HumanoidModel.ArmPose.BLOCK;
+//				}
+//				if (useanim == UseAnim.BOW) {
+//					return HumanoidModel.ArmPose.BOW_AND_ARROW;
+//				}
+//				if (useanim == UseAnim.SPEAR) {
+//					return HumanoidModel.ArmPose.THROW_SPEAR;
+//				}
+//				if (useanim == UseAnim.CROSSBOW && hand == player.getUsedItemHand()) {
+//					return HumanoidModel.ArmPose.CROSSBOW_CHARGE;
+//				}
+//				if (useanim == UseAnim.SPYGLASS) {
+//					return HumanoidModel.ArmPose.SPYGLASS;
+//				}
+//				if (useanim == UseAnim.TOOT_HORN) {
+//					return HumanoidModel.ArmPose.TOOT_HORN;
+//				}
+//				if (useanim == UseAnim.BRUSH) {
+//					return HumanoidModel.ArmPose.BRUSH;
+//				}
+//			} else if (!player.swinging && itemstack.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(itemstack)) {
+//				return HumanoidModel.ArmPose.CROSSBOW_HOLD;
+//			}
+//			HumanoidModel.ArmPose forgeArmPose = net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(itemstack).getArmPose(player, hand, itemstack);
+//			if (forgeArmPose != null) return forgeArmPose;
+//			return HumanoidModel.ArmPose.ITEM;
+//		}
+//	}
+//
+//	private void itemPoses(AbstractClientPlayer entity, float ageInTicks) {
+//		if (entity.swingingArm==InteractionHand.MAIN_HAND) {
+//			switch (getArmPose(entity, entity.swingingArm)) {
+//				case ITEM -> {
+//					switchHandState(0, (int) ageInTicks);
+//					armAnimation = PonyAnimation.item;
+//				}
+//				case BLOCK -> {
+//					switchHandState(1, (int) ageInTicks);
+//					armAnimation = PonyAnimation.block;
+//				}
+//				case BOW_AND_ARROW -> {
+//					switchHandState(2, (int) ageInTicks);
+//					armAnimation = PonyAnimation.bow;
+//				}
+//				case THROW_SPEAR -> {
+//					switchHandState(3, (int) ageInTicks);
+//					armAnimation = PonyAnimation.throw_spear;
+//				}
+//				case CROSSBOW_CHARGE -> {
+//					switchHandState(4, (int) ageInTicks);
+//					armAnimation = PonyAnimation.crossbow_charge;
+//				}
+//				case CROSSBOW_HOLD -> {
+//					switchHandState(5, (int) ageInTicks);
+//					armAnimation = PonyAnimation.crossbow_hold;
+//				}
+//				case SPYGLASS -> {
+//					switchHandState(6, (int) ageInTicks);
+//					armAnimation = PonyAnimation.spyglass;
+//				}
+//				case TOOT_HORN -> {
+//					switchHandState(7, (int) ageInTicks);
+//					armAnimation = PonyAnimation.toot_horn;
+//				}
+//				case BRUSH -> {
+//					switchHandState(8, (int) ageInTicks);
+//					armAnimation = PonyAnimation.brush;
+//				}
+//			}
+//		}
+//	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
