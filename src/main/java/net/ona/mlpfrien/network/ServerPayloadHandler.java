@@ -33,16 +33,13 @@ public class ServerPayloadHandler {
         if (!player.getData(PonyAttachments.PONY_DATA).race().canFly()||player.onGround()||player.isPassenger()) {
             return;
         }
-        if (player.isFallFlying()) {
-            if (player.getData(PonyAttachments.LEVEL_DATA).skills().contains(PonySkills.AIR_DASH.id())) {
-                player.setDeltaMovement(player.getDeltaMovement().x + 1 * (player.getLookAngle().x), player.getDeltaMovement().y + 1 * (player.getLookAngle().y), player.getDeltaMovement().z + 1 * (player.getLookAngle().z));
-                player.hurtMarked = true;
-                if (!player.isFallFlying()) player.startFallFlying();
-            }
+        if (player.getData(PonyAttachments.LEVEL_DATA).skills().contains(PonySkills.AIR_DASH.id())) {
+            player.setDeltaMovement(player.getDeltaMovement().x + (1 * (player.getLookAngle().x)), player.getDeltaMovement().y + (1 * (player.getLookAngle().y)), player.getDeltaMovement().z + (1 * (player.getLookAngle().z)));
+            player.hurtMarked = true;
         } else {
             player.setDeltaMovement(player.getDeltaMovement().x, player.getDeltaMovement().y + 1, player.getDeltaMovement().z);
         }
-
+        if (!player.isFallFlying()) player.startFallFlying();
     }
 
     public static void handleSpellCasting(SpellCastPayload payload, IPayloadContext context) {
@@ -152,6 +149,16 @@ public class ServerPayloadHandler {
         unlocked.add(node.skill());
         player.setData(PonyAttachments.LEVEL_DATA, new LevelData(Set.copyOf(unlocked), data.skillPoints() - node.cost(),data.skillXp()));
 
+        if (SkillNodes.unicornDataMods.contains(node)) {
+            UnicornData uniData = player.getData(PonyAttachments.UNICORN_DATA);
+            if (node.equals(SkillNodes.HIGH_MANA)) {
+                player.setData(PonyAttachments.UNICORN_DATA, new UnicornData(uniData.spells(),uniData.equippedSpells(),uniData.spellSlots(),uniData.mana(),
+                        uniData.max_mana()+20,uniData.level(),uniData.isCasting()));
+            } else if (node.equals(SkillNodes.SPELL_SLOT)) {
+                player.setData(PonyAttachments.UNICORN_DATA, new UnicornData(uniData.spells(),uniData.equippedSpells(),uniData.spellSlots()+1,uniData.mana(),
+                        uniData.max_mana(),uniData.level(),uniData.isCasting()));
+            }
+        }
         PonyAttributeManager.applyModifiers(pony,player);
     }
 

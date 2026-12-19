@@ -20,6 +20,7 @@ import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -42,6 +43,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
@@ -53,10 +55,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.*;
-import net.ona.mlpfrien.data.skill.PonySkills;
-import net.ona.mlpfrien.data.skill.SkillManager;
-import net.ona.mlpfrien.data.skill.SkillStateData;
-import net.ona.mlpfrien.data.skill.SkillTrees;
+import net.ona.mlpfrien.data.skill.*;
 import net.ona.mlpfrien.gui.PonyCreatorGUI;
 import net.ona.mlpfrien.init.PonyTriggers;
 import net.ona.mlpfrien.magic.DelayedSpellManager;
@@ -72,7 +71,8 @@ import java.util.UUID;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID)
 public class PonyEvents {
-    private static final Map<UUID, Integer> castingTime = new HashMap<>();
+    public static final Map<UUID, Integer> castingTime = new HashMap<>();
+    private static float lastMana;
 
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event) {
@@ -89,7 +89,7 @@ public class PonyEvents {
             }
         }
         if (unicornData.mana()<unicornData.max_mana()) {
-            SpellCaster.useMana(player,-0.1f);
+            SpellCaster.useMana(player, player.getData(PonyAttachments.LEVEL_DATA).skills().contains(SkillNodes.MANA_REGEN.skill()) ? -0.25f : -0.1f);
         }
         if (SkillManager.hasSkill(player,PonySkills.HIGH_VISION.id())) {
             if (skillState.isActive(PonySkills.HIGH_VISION)) {
@@ -101,7 +101,8 @@ public class PonyEvents {
         UUID id = player.getUUID();
         int timer = castingTime.getOrDefault(id, 0);
         if (unicornData.isCasting() && timer <= 0) {
-            timer = 20;
+            float cost = lastMana - unicornData.mana();
+            timer = 20 + (Math.round(cost)*2);
         }
 
         if (timer > 0) {
@@ -112,6 +113,7 @@ public class PonyEvents {
                         currentData.max_mana(), currentData.level(), false));
             }
         }
+        lastMana = unicornData.mana();
         if (timer > 0) castingTime.put(id, timer); else castingTime.remove(id);
     }
 
@@ -334,6 +336,17 @@ public class PonyEvents {
         float eyeHeight = original.eyeHeight() * appearanceData.height()-0.25f;
 
         event.setNewSize(new EntityDimensions(width, height, eyeHeight, original.attachments(), true));
+    }
+
+    @SubscribeEvent
+    public static void entityAttack(AttackEntityEvent event) {
+        if (event.getEntity().isCrouching()) {
+            playerKick(event.getEntity(), event.getTarget());
+            event.setCanceled(true);
+        }
+    }
+    public static void playerKick(Player player, Entity target) {
+
     }
 
     @SubscribeEvent

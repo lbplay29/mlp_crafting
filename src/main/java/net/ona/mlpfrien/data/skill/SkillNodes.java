@@ -56,6 +56,17 @@ public class SkillNodes {
     public static final SkillNode AIR_DASH = registerNode(new SkillNode(id("pegasus/air_dash"),
             PonySkills.AIR_DASH.id(), List.of(FLIGHT_DAMAGE.id()), List.of(), -50, 100, 4));
 
+    public static final SkillNode ROOT_UNICORN = registerNode(new SkillNode(id("unicorn/root"),
+            PonySkills.ROOT_UNICORN.id(), List.of(), List.of(), 0, 0, 0));
+    public static final SkillNode HIGH_MANA = registerNode(new SkillNode(id("unicorn/high_mana"),
+            PonySkills.HIGH_MANA.id(), List.of(ROOT_UNICORN.id()), List.of(), 0, 50, 2));
+    public static final SkillNode HIGH_HEALTH = registerNode(new SkillNode(id("unicorn/high_health"),
+            PonySkills.HIGH_HEALTH.id(), List.of(HIGH_MANA.id()), List.of(), -50, 100, 2));
+    public static final SkillNode MANA_REGEN = registerNode(new SkillNode(id("unicorn/mana_regen"),
+            PonySkills.MANA_REGEN.id(), List.of(HIGH_MANA.id()), List.of(), 50, 100, 4));
+    public static final SkillNode SPELL_SLOT = registerNode(new SkillNode(id("unicorn/spell_slot"),
+            PonySkills.SPELL_SLOT.id(), List.of(HIGH_HEALTH.id()), List.of(), -50, 150, 4));
+
     private static SkillNode registerNode(SkillNode skill) {
         SKILL_NODES.put(skill.id(), skill);
         return skill;
@@ -64,7 +75,7 @@ public class SkillNodes {
     public static SkillNode get(ResourceLocation id) {
         return SKILL_NODES.get(id);
     }
-
+    public static List<SkillNode> unicornDataMods = List.of(HIGH_MANA,SPELL_SLOT);
     public static Collection<SkillNode> getAll() {
         return SKILL_NODES.values();
     }

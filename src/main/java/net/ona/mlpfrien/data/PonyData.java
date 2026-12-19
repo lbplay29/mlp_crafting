@@ -32,7 +32,8 @@ public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
                 ,10, AttributeModifier.Operation.ADD_VALUE,null))),
         UNICORN(true,false,List.of(new AttModifiers(Attributes.ATTACK_DAMAGE,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"uni_damage")
                 ,-0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"uni_health")
-                ,-4, AttributeModifier.Operation.ADD_VALUE,null))),
+                ,-4, AttributeModifier.Operation.ADD_VALUE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"uni_health_add")
+                ,2, AttributeModifier.Operation.ADD_VALUE,PonySkills.HIGH_HEALTH))),
         PEGASUS(false,true,List.of(new AttModifiers(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"peg_speed")
                 ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"peg_health")
                 ,-2, AttributeModifier.Operation.ADD_VALUE,null),new AttModifiers(NeoForgeMod.CREATIVE_FLIGHT,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"peg_c_flight")

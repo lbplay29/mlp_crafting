@@ -131,7 +131,7 @@ public enum SpellComponent {
         @Override
         public void apply(SpellContext context) {
             if (context.getTarget() instanceof LivingEntity target) {
-                target.heal(4.0F*context.getPower());
+                target.heal(2.0F*context.getPower());
             }
         }
     };

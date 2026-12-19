@@ -15,6 +15,8 @@
   "block.mlpfrien.golden_door": "Golden Oak Door",
   "block.mlpfrien.golden_trapdoor": "Golden Oak Trapdoor",
 
+  "biome.mlpfrien.apple_forest": "Apple Forest",
+
   "block.mlpfrien.zap_log": "Zap Apple Log",
   "block.mlpfrien.zap_sapling": "Zap Apple Sapling",
   "block.mlpfrien.zap_planks": "Zap Apple Planks",
@@ -45,6 +47,7 @@
   "creator.unicorn.desc": "Unicorn\n\nEquipped with a magical horn, you can cast spells and craft your own, but you deal 25% less damage, and have 2 less hearts.",
   "creator.pegasus.desc": "Pegasus\n\nWith a light frame and wings, you can glide (Racial Primary to gain height) and walk 25% faster, but you have 9 hearts instead of 10.",
   "creator.earth.desc": "Earth Pony\n\nBuilt sturdy and close to nature, you have natural 5 points of armor, 5 extra hearts, and plants less than 120 blocks away grow faster.",
+  "creator.mark.desc": "What do you like to do most, out of these options, in Minecraft?",
 
   "mlpfrien.configuration.title": "My Little Pony: Crafting Friends Configs",
   "mlpfrien.configuration.section.mlpfrien.common.toml": "My Little Pony: Crafting Friends Configs",
@@ -53,11 +56,13 @@
   "mlpfrien.configuration.logDirtBlock": "Log Dirt Block",
   "mlpfrien.configuration.magicNumberIntroduction": "Magic Number Text",
   "mlpfrien.configuration.magicNumber": "Magic Number",
+
   "key.mlpfrien.menu": "Charater Info Screen",
   "key.categories.mlpfrien": "My Little Pony: Crafting Friends",
   "key.mlpfrien.skill": "Primary Racial Skill",
   "key.mlpfrien.skill_two": "Secondary Racial Skill",
   "key.mlpfrien.skill_three": "Toggle Skill",
+
   "skill.mlpfrien.root_cm": "Cutie Mark",
   "skill.mlpfrien.root_cm.description": "You finally found your Cutie Mark, and many abilities come from your talent. Collect XP to gain skill points",
   "skill.mlpfrien.high_range": "High Range",
@@ -78,7 +83,7 @@
   "skill.mlpfrien.extra_fortune.description": "You get extra drops from blocks, stacks with enchantments",
   "skill.mlpfrien.high_vision": "Dark Vision",
   "skill.mlpfrien.high_vision.description": "You can see in the dark, toggleable with the Primary Ability key",
-  "creator.mark.desc": "What do you like to do most, out of these options, in Minecraft?",
+
   "skill.mlpfrien.root_pegasus": "Pegasus",
   "skill.mlpfrien.root_pegasus.description": "With a light frame and wings, you soar through the skies",
   "skill.mlpfrien.air_dash": "Air Dash",
@@ -88,5 +93,15 @@
   "skill.mlpfrien.flight_damage": "Tough Wings",
   "skill.mlpfrien.flight_damage.description": "Damage taken by hitting walls or falling is halved",
   "skill.mlpfrien.flight_control": "Wing Control",
-  "skill.mlpfrien.flight_control.description": "You can use creative flight other than normal elytra"
+  "skill.mlpfrien.flight_control.description": "You can use creative flight other than normal elytra",
+  "skill.mlpfrien.root_unicorn": "Unicorn",
+  "skill.mlpfrien.root_unicorn.description": "With a magic horn, you can cast a spell for everything",
+  "skill.mlpfrien.high_health": "Increased Health",
+  "skill.mlpfrien.high_health.description": "You gain 1 heart of health",
+  "skill.mlpfrien.high_mana": "Increased Mana",
+  "skill.mlpfrien.high_mana.description": "Your mana bar can hold an extra 20 points",
+  "skill.mlpfrien.mana_regen": "Fast Mana Regeneration",
+  "skill.mlpfrien.mana_regen.description": "You regenerate mana 2.5 times faster",
+  "skill.mlpfrien.spell_slot": "Extra Slot",
+  "skill.mlpfrien.spell_slot.description": "You gain an additional spell slot"
 }
