@@ -11,9 +11,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public record SkillStateData(Set<ResourceLocation> activeModes) {
+public record SkillStateData(Set<ResourceLocation> activeModes, boolean isKicking) {
     public static SkillStateData defaultData() {
-        return new SkillStateData(Set.of());
+        return new SkillStateData(Set.of(), false);
     }
 
     public boolean isActive(PonySkills.PonySkill skill) {
@@ -27,7 +27,8 @@ public record SkillStateData(Set<ResourceLocation> activeModes) {
     public static final Codec<SkillStateData> CODEC =
             RecordCodecBuilder.create(instance -> instance.group(
                     ResourceLocation.CODEC.listOf().xmap(Set::copyOf, List::copyOf).fieldOf("skills")
-                            .forGetter(SkillStateData::activeModes)
+                            .forGetter(SkillStateData::activeModes),
+                    Codec.BOOL.fieldOf("kicking").forGetter(SkillStateData::isKicking)
             ).apply(instance, SkillStateData::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, SkillStateData> STREAM_CODEC =
             StreamCodec.of(
@@ -36,6 +37,7 @@ public record SkillStateData(Set<ResourceLocation> activeModes) {
                         for (ResourceLocation entry : data.activeModes) {
                             buf.writeResourceLocation(entry);
                         }
+                        buf.writeBoolean(data.isKicking);
                     },
                     buf -> {
                         int size = buf.readVarInt();
@@ -44,7 +46,8 @@ public record SkillStateData(Set<ResourceLocation> activeModes) {
                             ResourceLocation id = buf.readResourceLocation();
                             activeModes.add(id);
                         }
-                        return new SkillStateData(activeModes);
+                        boolean kicking = buf.readBoolean();
+                        return new SkillStateData(activeModes,kicking);
                     }
             );
 }

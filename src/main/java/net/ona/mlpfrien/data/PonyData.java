@@ -29,7 +29,9 @@ public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
     public enum RACES {
         EARTH(false,false,List.of(new AttModifiers(Attributes.ARMOR,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"earth_armor")
                 ,5, AttributeModifier.Operation.ADD_VALUE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"earth_health")
-                ,10, AttributeModifier.Operation.ADD_VALUE,null))),
+                ,10, AttributeModifier.Operation.ADD_VALUE,null),new AttModifiers(Attributes.ARMOR,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"earth_armor_high")
+                ,2, AttributeModifier.Operation.ADD_VALUE,PonySkills.HIGH_ARMOR),new AttModifiers(Attributes.ATTACK_DAMAGE,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"earth_damage")
+                ,2, AttributeModifier.Operation.ADD_VALUE,PonySkills.HIGH_DAMAGE))),
         UNICORN(true,false,List.of(new AttModifiers(Attributes.ATTACK_DAMAGE,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"uni_damage")
                 ,-0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"uni_health")
                 ,-4, AttributeModifier.Operation.ADD_VALUE,null),new AttModifiers(Attributes.MAX_HEALTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"uni_health_add")

@@ -18,6 +18,7 @@ public class PonyNetworking {
         registrar.playToServer(AppearanceDataPayload.TYPE, AppearanceDataPayload.STREAM_CODEC, ServerPayloadHandler::handleAppearanceData);
         registrar.playToServer(UnlockSkillPayload.TYPE, UnlockSkillPayload.STREAM_CODEC, ServerPayloadHandler::handleUnlockSkill);
         registrar.playToServer(ToggleReplacingPayload.TYPE, ToggleReplacingPayload.STREAM_CODEC, ServerPayloadHandler::handleToggle);
+        registrar.playToServer(KickingHurtPayload.TYPE, KickingHurtPayload.STREAM_CODEC, ServerPayloadHandler::handleKickHurt);
 
         registrar.playToClient(ChangeScreenPayload.TYPE,ChangeScreenPayload.STREAM_CODEC, ClientPayloadHandler::handleScreenChange);
     }

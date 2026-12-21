@@ -5,8 +5,10 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
+import net.ona.mlpfrien.network.KickingHurtPayload;
 import net.ona.mlpfrien.ponyvisuals.models.PonyAnimation;
 
 import java.util.HashMap;
@@ -20,13 +22,14 @@ public class PonyAnimationManager {
     public static AnimationState headAttack = new AnimationState();
     public static AnimationState itemAttack = new AnimationState();
     public static AnimationState uniAttack = new AnimationState();
-    private static float lastAttackAnim = 0.0F;
+    public static AnimationState kickAttack = new AnimationState();
 
     public static AnimationState attackType(Player entity) {
         PonyData data = entity.getData(PonyAttachments.PONY_DATA);
         float attackAnim = entity.getAttackAnim(entity.tickCount);
-// && lastAttackAnim <= 0.0F
-        if (attackAnim > 0.0F) {
+        if (entity.getData(PonyAttachments.SKILL_STATE_DATA).isKicking()) {
+            kickAttack.startIfStopped(entity.tickCount);
+        } else if (attackAnim > 0.0F) {
             if (!entity.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
                 if (data.race() == PonyData.RACES.UNICORN) {
                     uniAttack.startIfStopped(entity.tickCount);
@@ -37,12 +40,14 @@ public class PonyAnimationManager {
                 headAttack.startIfStopped(entity.tickCount);
             }
         }
-        lastAttackAnim = attackAnim;
+
 
         if (uniAttack.isStarted()) {
             return uniAttack;
         } else if (itemAttack.isStarted()) {
             return itemAttack;
+        } else if (kickAttack.isStarted()){
+            return kickAttack;
         }
         return headAttack;
     }
@@ -53,6 +58,7 @@ public class PonyAnimationManager {
 
             if (state.getAccumulatedTime() >= durationMs) {
                 state.stop();
+                if (state==kickAttack) PacketDistributor.sendToServer(new KickingHurtPayload(1,0));
             }
         }
     }
@@ -62,6 +68,8 @@ public class PonyAnimationManager {
             return PonyAnimation.attack;
         } else if (attackType(entity)==uniAttack) {
             return PonyAnimation.attack_unicorn;
+        } else if (attackType(entity)==kickAttack) {
+            return PonyAnimation.kick;
         }
         return PonyAnimation.attack_head;
     }

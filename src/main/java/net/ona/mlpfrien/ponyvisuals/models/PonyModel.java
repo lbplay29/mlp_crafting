@@ -580,8 +580,8 @@ public class PonyModel<T extends AbstractClientPlayer> extends HierarchicalModel
 			float forwardAmount = (float) direction.dot(forward);
 			float sideAmount = (float) direction.dot(right);
 			float movementStrength = Mth.clamp((float) speed * 5.0F, 0.0F, 1.0F);
-			float maxForwardLean = 12.0F * Mth.DEG_TO_RAD;
-			float maxSideLean = 25.0F * Mth.DEG_TO_RAD;
+			float maxForwardLean = 7.5F * Mth.DEG_TO_RAD;
+			float maxSideLean = 15.0F * Mth.DEG_TO_RAD;
 
 			targetForwardLean = forwardAmount * movementStrength * maxForwardLean;
 			targetSideLean = sideAmount * movementStrength * maxSideLean;

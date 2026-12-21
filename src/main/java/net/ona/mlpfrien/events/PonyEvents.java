@@ -14,6 +14,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
@@ -34,19 +37,20 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.common.data.internal.NeoForgeItemTagsProvider;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
-import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
+import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
@@ -57,6 +61,7 @@ import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.*;
 import net.ona.mlpfrien.data.skill.*;
 import net.ona.mlpfrien.gui.PonyCreatorGUI;
+import net.ona.mlpfrien.init.PonyTags;
 import net.ona.mlpfrien.init.PonyTriggers;
 import net.ona.mlpfrien.magic.DelayedSpellManager;
 import net.ona.mlpfrien.magic.SpellCaster;
@@ -64,10 +69,8 @@ import net.ona.mlpfrien.network.ChangeScreenPayload;
 import net.ona.mlpfrien.util.PonyAttributeManager;
 import net.ona.mlpfrien.util.ReplacingPlaceContext;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
+import java.util.random.RandomGenerator;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID)
 public class PonyEvents {
@@ -203,6 +206,22 @@ public class PonyEvents {
     }
 
     @SubscribeEvent
+    public static void cropGrowth(PlayerInteractEvent.RightClickBlock event) {
+        if (!event.getEntity().getItemInHand(InteractionHand.MAIN_HAND).isEmpty() || !(event.getLevel() instanceof ServerLevel level)) return;
+
+        if (Math.random()>0.5) return;
+
+        if (level.getBlockState(event.getPos()).getBlock() instanceof BonemealableBlock block) {
+            if (event.getEntity().getData(PonyAttachments.LEVEL_DATA).skills().contains(PonySkills.PLANT_RANGE.id())) {
+                block.performBonemeal(level, RandomSource.create(),event.getPos(),level.getBlockState(event.getPos()));
+                level.sendParticles(ParticleTypes.COMPOSTER,event.getPos().getX(),event.getPos().getY(),event.getPos().getZ(),
+                        50, 0.5,0.5,0.5,0);
+            }
+        }
+    }
+
+
+    @SubscribeEvent
     public static void replacing(UseItemOnBlockEvent event) {
         if (event.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK) {return;}
         if (!(event.getPlayer() instanceof Player player)) {return;}
@@ -220,7 +239,7 @@ public class PonyEvents {
         if (oldState.getDestroySpeed(event.getLevel(), pos) < 0) {return;}
         if (event.getLevel().getBlockEntity(pos) != null) {return;}
 
-        if (!player.isCreative()) {
+        if (!player.isCreative() && blockItem!=oldState.getBlock().asItem()) {
             player.addItem(event.getLevel().getBlockState(pos).getBlock().asItem().getDefaultInstance());
         }
 
@@ -256,31 +275,38 @@ public class PonyEvents {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void extraDrops(BlockDropsEvent event) {
         if (!(event.getBreaker() instanceof ServerPlayer player)) {return;}
-        if (!SkillManager.hasSkill(player, PonySkills.EXTRA_FORTUNE.id())) {return;}
+        if (SkillManager.hasSkill(player, PonySkills.EXTRA_FORTUNE.id())) {
+            ServerLevel level = event.getLevel();
 
-        ServerLevel level = event.getLevel();
+            Holder.Reference<Enchantment> fortune = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
 
-        Holder.Reference<Enchantment> fortune = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+            ItemStack originalTool = event.getTool();
 
-        ItemStack originalTool = event.getTool();
+            ItemStack fortuneTool;
 
-        ItemStack fortuneTool;
+            if (!originalTool.isEmpty()) {
+                fortuneTool = originalTool.copy();
+            } else {
+                fortuneTool = new ItemStack(() -> Items.STONE_PICKAXE);
+            }
 
-        if (!originalTool.isEmpty()) {
-            fortuneTool = originalTool.copy();
-        } else {
-            fortuneTool = new ItemStack(() -> Items.DIAMOND_PICKAXE);
+            int currentFortune = fortuneTool.getEnchantmentLevel(fortune);
+
+            EnchantmentHelper.updateEnchantments(fortuneTool, enchantments -> enchantments.set(fortune, currentFortune + 1));
+            List<ItemStack> newDrops = Block.getDrops(event.getState(), level, event.getPos(), event.getBlockEntity(), player, fortuneTool);
+            event.getDrops().clear();
+
+            for (ItemStack drop : newDrops) {
+                ItemEntity entity = new ItemEntity(level, event.getPos().getX() + 0.5, event.getPos().getY() + 0.5, event.getPos().getZ() + 0.5, drop);
+                event.getDrops().add(entity);
+            }
         }
-
-        int currentFortune = fortuneTool.getEnchantmentLevel(fortune);
-
-        EnchantmentHelper.updateEnchantments(fortuneTool, enchantments -> enchantments.set(fortune, currentFortune + 1));
-        List<ItemStack> newDrops = Block.getDrops(event.getState(), level, event.getPos(), event.getBlockEntity(), player, fortuneTool);
-        event.getDrops().clear();
-
-        for (ItemStack drop : newDrops) {
-            ItemEntity entity = new ItemEntity(level, event.getPos().getX() + 0.5, event.getPos().getY() + 0.5, event.getPos().getZ() + 0.5, drop);
-            event.getDrops().add(entity);
+        if (SkillManager.hasSkill(player,PonySkills.CROP_FORTUNE.id())) {
+            event.getDrops().forEach(itemEntity -> {
+                if (itemEntity.getItem().is(PonyTags.CROPS)) {
+                    itemEntity.getItem().setCount(itemEntity.getItem().getCount()*2);
+                }
+            });
         }
     }
 
@@ -336,17 +362,6 @@ public class PonyEvents {
         float eyeHeight = original.eyeHeight() * appearanceData.height()-0.25f;
 
         event.setNewSize(new EntityDimensions(width, height, eyeHeight, original.attachments(), true));
-    }
-
-    @SubscribeEvent
-    public static void entityAttack(AttackEntityEvent event) {
-        if (event.getEntity().isCrouching()) {
-            playerKick(event.getEntity(), event.getTarget());
-            event.setCanceled(true);
-        }
-    }
-    public static void playerKick(Player player, Entity target) {
-
     }
 
     @SubscribeEvent

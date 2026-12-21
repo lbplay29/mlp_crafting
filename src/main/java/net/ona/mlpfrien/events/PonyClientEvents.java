@@ -5,30 +5,41 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.FoliageColor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
+import net.ona.mlpfrien.init.PonyAttributes;
 import net.ona.mlpfrien.init.PonyBlocks;
 import net.ona.mlpfrien.init.PonyEntities;
-import net.ona.mlpfrien.magic.ManaHud;
-import net.ona.mlpfrien.network.PegasusDashPayload;
-import net.ona.mlpfrien.network.PonyDataPayload;
-import net.ona.mlpfrien.network.SpellCastPayload;
+import net.ona.mlpfrien.network.*;
+import net.ona.mlpfrien.ponyvisuals.hud.KickHud;
+import net.ona.mlpfrien.ponyvisuals.hud.ManaHud;
 import net.ona.mlpfrien.gui.PonyCreatorGUI;
 import net.ona.mlpfrien.gui.PonyInfoGUI;
-import net.ona.mlpfrien.network.ToggleReplacingPayload;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.List;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID, value = Dist.CLIENT)
 public class PonyClientEvents {
@@ -61,10 +72,12 @@ public class PonyClientEvents {
     public static int cooldown=0;
 
     private static final ResourceLocation MANA_LAYER = ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "mana_bar");
+    private static final ResourceLocation KICK_LAYER = ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "kick_indicator");
 
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.FOOD_LEVEL, MANA_LAYER, ManaHud::render);
+        //event.registerAbove(VanillaGuiLayers.CROSSHAIR,KICK_LAYER, KickHud::render);
     }
 
     @SubscribeEvent
@@ -125,6 +138,21 @@ public class PonyClientEvents {
         if (cooldown>0) {
             cooldown--;
         }
+//        if (Minecraft.getInstance().options.keyAttack.isDown() || player.isCrouching()) {
+//            Vec3 horLook = new Vec3(player.getLookAngle().x, 0, player.getLookAngle().z).normalize();
+//            Level level = Minecraft.getInstance().level;
+//            double kick_r = player.getAttribute(PonyAttributes.KICK_RANGE).getValue();
+//            double kick_p = player.getAttribute(PonyAttributes.KICK_POWER).getValue();
+//
+//            Vec3 backPos = player.position().subtract(horLook.multiply(new Vec3(kick_r-1,0,kick_r-1)));
+//            if (level.getEntities(null, AABB.ofSize(backPos,kick_r,kick_r,kick_r)) instanceof List<Entity> list) {
+//                list.forEach(entity -> {
+//                    if (entity instanceof LivingEntity && entity!=player) {
+//                        PacketDistributor.sendToServer(new KickingHurtPayload(entity.getId(),Math.round((float)kick_p)));
+//                    }
+//                });
+//            }
+//        }
     }
 
     @SubscribeEvent
@@ -154,5 +182,11 @@ public class PonyClientEvents {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((itemStack, i) -> 0x20D020,
                 PonyBlocks.APPLE_LEAVES.get().asItem());
+    }
+
+    @SubscribeEvent
+    public static void modifyAttributeValues(EntityAttributeModificationEvent event) {
+        event.add(EntityType.PLAYER,PonyAttributes.KICK_POWER);
+        event.add(EntityType.PLAYER,PonyAttributes.KICK_RANGE);
     }
 }

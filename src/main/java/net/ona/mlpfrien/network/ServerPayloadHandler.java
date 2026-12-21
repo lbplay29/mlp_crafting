@@ -1,8 +1,16 @@
 package net.ona.mlpfrien.network;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.ona.mlpfrien.data.*;
 import net.ona.mlpfrien.data.skill.*;
@@ -173,12 +181,27 @@ public class ServerPayloadHandler {
                     active.add(skill.id());
                 }
                 boolean activated = player.getData(PonyAttachments.SKILL_STATE_DATA).isActive(skill);
-                Component state = Component.literal(activated ? "On" : "Off").withColor(activated ? 0x00FF00 : 0xFF0000);
+                Component state = Component.literal(!activated ? "On" : "Off").withColor(!activated ? 0x00FF00 : 0xFF0000);
                 player.displayClientMessage(Component.literal(Component.translatable("skill.mlpfrien." + skill.id().getPath()).getString()+": ").append(state),true);
             }
         }
         PonyAttributeManager.applyModifiers(player.getData(PonyAttachments.PONY_DATA),player);
 
-        player.setData(PonyAttachments.SKILL_STATE_DATA, new SkillStateData(Set.copyOf(active)));
+        player.setData(PonyAttachments.SKILL_STATE_DATA, new SkillStateData(Set.copyOf(active),data.isKicking()));
+    }
+
+    public static void handleKickHurt(KickingHurtPayload payload, IPayloadContext context) {
+        if (!(context.player() instanceof ServerPlayer player)) return;
+        SkillStateData data = player.getData(PonyAttachments.SKILL_STATE_DATA);
+        Level level = context.player().level();
+
+        if (payload.amount() == 0) {
+            player.setData(PonyAttachments.SKILL_STATE_DATA, new SkillStateData(data.activeModes(),false));
+        } else {
+            player.setData(PonyAttachments.SKILL_STATE_DATA, new SkillStateData(data.activeModes(),true));
+            Entity target = player.serverLevel().getEntity(payload.entity());
+            target.hurt(target.damageSources().playerAttack(context.player()), payload.amount());
+            level.playSound(player,player.blockPosition(), SoundEvents.WITHER_DEATH, SoundSource.MASTER,1,1);
+        }
     }
 }

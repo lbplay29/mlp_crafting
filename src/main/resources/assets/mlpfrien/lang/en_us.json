@@ -94,6 +94,7 @@
   "skill.mlpfrien.flight_damage.description": "Damage taken by hitting walls or falling is halved",
   "skill.mlpfrien.flight_control": "Wing Control",
   "skill.mlpfrien.flight_control.description": "You can use creative flight other than normal elytra",
+
   "skill.mlpfrien.root_unicorn": "Unicorn",
   "skill.mlpfrien.root_unicorn.description": "With a magic horn, you can cast a spell for everything",
   "skill.mlpfrien.high_health": "Increased Health",
@@ -103,5 +104,16 @@
   "skill.mlpfrien.mana_regen": "Fast Mana Regeneration",
   "skill.mlpfrien.mana_regen.description": "You regenerate mana 2.5 times faster",
   "skill.mlpfrien.spell_slot": "Extra Slot",
-  "skill.mlpfrien.spell_slot.description": "You gain an additional spell slot"
+  "skill.mlpfrien.spell_slot.description": "You gain an additional spell slot",
+
+  "skill.mlpfrien.root_earth": "Earth Pony",
+  "skill.mlpfrien.root_earth.description": "Sturdy and strong, you can tank any hit",
+  "skill.mlpfrien.high_armor": "Extra Armor",
+  "skill.mlpfrien.high_armor.description": "You gain 2 natural Armor points",
+  "skill.mlpfrien.plant_range": "Fertile Hooves",
+  "skill.mlpfrien.plant_range.description": "You can right click crops for a chance of growing them",
+  "skill.mlpfrien.crop_fortune": "Extra Crops",
+  "skill.mlpfrien.crop_fortune.description": "You harvest double from crops",
+  "skill.mlpfrien.high_damage": "Extra Damage",
+  "skill.mlpfrien.high_damage.description": "You deal 1 heart of extra damage"
 }

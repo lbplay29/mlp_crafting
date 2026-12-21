@@ -6,18 +6,9 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 
-public record EquipSpellPayload(
-        int slot,
-        int spellIndex
-) implements CustomPacketPayload {
-
+public record EquipSpellPayload(int slot, int spellIndex) implements CustomPacketPayload {
     public static final Type<EquipSpellPayload> TYPE =
-            new Type<>(
-                    ResourceLocation.fromNamespaceAndPath(
-                            MyLittlePonyCraftingFriends.MODID,
-                            "equip_spell"
-                    )
-            );
+            new Type<>(ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "equip_spell"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, EquipSpellPayload> STREAM_CODEC =
             StreamCodec.of(

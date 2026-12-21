@@ -38,6 +38,7 @@ public class MyLittlePonyCraftingFriends {
         PonyFeatures.register(modEventBus);
         PonyEntities.ENTITY_TYPES.register(modEventBus);
         PonyTriggers.TRIGGERS.register(modEventBus);
+        PonyAttributes.ATTRIBUTES.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

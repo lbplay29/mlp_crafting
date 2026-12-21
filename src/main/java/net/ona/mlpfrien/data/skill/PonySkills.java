@@ -98,6 +98,27 @@ public final class PonySkills {
             Component.translatable( "skill.mlpfrien.spell_slot.description"),
             id("skills/spell_slot")));
 
+    public static final PonySkill ROOT_EARTH = register(new PonySkill(id("root_earth"),
+            Component.translatable("skill.mlpfrien.root_earth"),
+            Component.translatable("skill.mlpfrien.root_earth.description"),
+            id("skills/root_earth")));
+    public static final PonySkill HIGH_ARMOR = register(new PonySkill(id("high_armor"),
+            Component.translatable("skill.mlpfrien.high_armor"),
+            Component.translatable("skill.mlpfrien.high_armor.description"),
+            id("skills/high_armor")));
+    public static final PonySkill PLANT_RANGE = register(new PonySkill(id("plant_range"),
+            Component.translatable("skill.mlpfrien.plant_range"),
+            Component.translatable("skill.mlpfrien.plant_range.description"),
+            id("skills/plant_range")));
+    public static final PonySkill CROP_FORTUNE = register(new PonySkill(id("crop_fortune"),
+            Component.translatable("skill.mlpfrien.crop_fortune"),
+            Component.translatable("skill.mlpfrien.crop_fortune.description"),
+            id("skills/crop_fortune")));
+    public static final PonySkill HIGH_DAMAGE = register(new PonySkill(id("high_damage"),
+            Component.translatable("skill.mlpfrien.high_damage"),
+            Component.translatable( "skill.mlpfrien.high_damage.description"),
+            id("skills/high_damage")));
+
 
     private static PonySkill register(PonySkill skill) {
         SKILLS.put(skill.id(), skill);

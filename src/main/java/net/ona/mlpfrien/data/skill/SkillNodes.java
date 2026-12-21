@@ -67,6 +67,17 @@ public class SkillNodes {
     public static final SkillNode SPELL_SLOT = registerNode(new SkillNode(id("unicorn/spell_slot"),
             PonySkills.SPELL_SLOT.id(), List.of(HIGH_HEALTH.id()), List.of(), -50, 150, 4));
 
+    public static final SkillNode ROOT_EARTH = registerNode(new SkillNode(id("earth/root"),
+            PonySkills.ROOT_EARTH.id(), List.of(), List.of(), 0, 0, 0));
+    public static final SkillNode PLANT_RANGE = registerNode(new SkillNode(id("earth/plant_range"),
+            PonySkills.PLANT_RANGE.id(), List.of(ROOT_EARTH.id()), List.of(), 0, 50, 2));
+    public static final SkillNode HIGH_ARMOR = registerNode(new SkillNode(id("earth/high_armor"),
+            PonySkills.HIGH_ARMOR.id(), List.of(PLANT_RANGE.id()), List.of(), -50, 100, 4));
+    public static final SkillNode CROP_FORTUNE = registerNode(new SkillNode(id("earth/crop_fortune"),
+            PonySkills.CROP_FORTUNE.id(), List.of(PLANT_RANGE.id()), List.of(), 50, 100, 2));
+    public static final SkillNode HIGH_DAMAGE = registerNode(new SkillNode(id("earth/high_damage"),
+            PonySkills.HIGH_DAMAGE.id(), List.of(HIGH_ARMOR.id()), List.of(), -50, 150, 4));
+
     private static SkillNode registerNode(SkillNode skill) {
         SKILL_NODES.put(skill.id(), skill);
         return skill;

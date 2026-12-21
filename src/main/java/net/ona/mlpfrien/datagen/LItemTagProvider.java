@@ -51,5 +51,13 @@ public class LItemTagProvider extends ItemTagsProvider {
                 .add(PonyBlocks.STRIPPED_GOLDEN_LOG.get().asItem())
                 .add(PonyBlocks.GOLDEN_WOOD.get().asItem())
                 .add(PonyBlocks.STRIPPED_GOLDEN_WOOD.get().asItem());
+        tag(PonyTags.CROPS)
+                .add(Items.WHEAT)
+                .add(Items.BEETROOT)
+                .add(Items.POTATO)
+                .add(Items.CARROT)
+                .add(Items.MELON_SLICE)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.GLOW_BERRIES);
     }
 }

@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.magic;
+package net.ona.mlpfrien.ponyvisuals.hud;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;

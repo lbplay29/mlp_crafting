@@ -48,6 +48,11 @@ public class SkillTrees {
             pony -> pony.race() == PonyData.RACES.UNICORN,
             List.of(SkillNodes.HIGH_HEALTH.id(), SkillNodes.HIGH_MANA.id(), SkillNodes.MANA_REGEN.id(), SkillNodes.SPELL_SLOT.id(), SkillNodes.ROOT_UNICORN.id())));
 
+    public static final SkillTree EARTH = registerTree(new SkillTree(id("earth"),
+            Component.translatable("skill_tree.mlpfrien.earth"), id("textures/gui/skill_tree/root_earth.png"),
+            pony -> pony.race() == PonyData.RACES.EARTH,
+            List.of(SkillNodes.HIGH_ARMOR.id(), SkillNodes.HIGH_DAMAGE.id(), SkillNodes.CROP_FORTUNE.id(), SkillNodes.PLANT_RANGE.id(), SkillNodes.ROOT_EARTH.id())));
+
     private static SkillTree registerTree(SkillTree skill) {
         SKILL_TREES.put(skill.id(), skill);
         return skill;
