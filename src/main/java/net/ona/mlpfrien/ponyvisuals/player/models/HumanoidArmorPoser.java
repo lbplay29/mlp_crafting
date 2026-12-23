@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.models;
+package net.ona.mlpfrien.ponyvisuals.player.models;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;

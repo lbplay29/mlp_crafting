@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.render;
+package net.ona.mlpfrien.ponyvisuals.player.render;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
@@ -6,12 +6,10 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.AppearanceData;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
-import net.ona.mlpfrien.network.AppearanceDataPayload;
 
 import java.io.IOException;
 import java.io.InputStream;

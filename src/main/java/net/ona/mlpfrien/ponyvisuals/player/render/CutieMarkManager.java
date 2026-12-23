@@ -1,8 +1,7 @@
-package net.ona.mlpfrien.ponyvisuals.render;
+package net.ona.mlpfrien.ponyvisuals.player.render;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;

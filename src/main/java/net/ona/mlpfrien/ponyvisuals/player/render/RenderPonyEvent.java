@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.render;
+package net.ona.mlpfrien.ponyvisuals.player.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.LightTexture;

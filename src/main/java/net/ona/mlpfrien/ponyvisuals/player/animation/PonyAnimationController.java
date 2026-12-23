@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.animation;
+package net.ona.mlpfrien.ponyvisuals.player.animation;
 
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.HierarchicalModel;

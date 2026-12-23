@@ -1,7 +1,7 @@
-package net.ona.mlpfrien.ponyvisuals.animation;
+package net.ona.mlpfrien.ponyvisuals.player.animation;
 
 import net.minecraft.client.animation.AnimationDefinition;
-import net.ona.mlpfrien.ponyvisuals.models.PonyAnimation;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyAnimation;
 
 public enum PonyAnimationLogic {
     IDLE(PonyAnimation.idle, 1.0f),

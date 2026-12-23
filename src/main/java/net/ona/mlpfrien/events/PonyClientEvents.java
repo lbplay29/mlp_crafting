@@ -5,20 +5,10 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.NoopRenderer;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.FoliageColor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,13 +23,10 @@ import net.ona.mlpfrien.init.PonyAttributes;
 import net.ona.mlpfrien.init.PonyBlocks;
 import net.ona.mlpfrien.init.PonyEntities;
 import net.ona.mlpfrien.network.*;
-import net.ona.mlpfrien.ponyvisuals.hud.KickHud;
-import net.ona.mlpfrien.ponyvisuals.hud.ManaHud;
+import net.ona.mlpfrien.ponyvisuals.player.hud.ManaHud;
 import net.ona.mlpfrien.gui.PonyCreatorGUI;
 import net.ona.mlpfrien.gui.PonyInfoGUI;
 import org.lwjgl.glfw.GLFW;
-
-import java.util.List;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID, value = Dist.CLIENT)
 public class PonyClientEvents {

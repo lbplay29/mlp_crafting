@@ -159,7 +159,7 @@ public class PonyEvents {
         }
         if (event.getEntity().getData(PonyAttachments.PONY_DATA).race().canUseMagic()) {
             UnicornData data = event.getEntity().getData(PonyAttachments.UNICORN_DATA);
-            float heal = event.getItem().getFoodProperties(event.getEntity()).nutrition() *10;
+            float heal = event.getItem().getFoodProperties(event.getEntity()).nutrition() *2;
             event.getEntity().setData(PonyAttachments.UNICORN_DATA, new UnicornData(data.spells(),data.equippedSpells(), data.spellSlots(),
                     Math.min(data.mana()+heal, data.max_mana()), data.max_mana(), data.level(), data.isCasting()));
         }

@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.models;
+package net.ona.mlpfrien.ponyvisuals.player.models;
 
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;

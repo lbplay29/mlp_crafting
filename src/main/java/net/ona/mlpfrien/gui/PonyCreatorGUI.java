@@ -18,8 +18,8 @@ import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.network.AppearanceDataPayload;
 import net.ona.mlpfrien.network.PonyDataPayload;
-import net.ona.mlpfrien.ponyvisuals.render.CutieMarkManager;
-import net.ona.mlpfrien.ponyvisuals.render.PonyTextureManager;
+import net.ona.mlpfrien.ponyvisuals.player.render.CutieMarkManager;
+import net.ona.mlpfrien.ponyvisuals.player.render.PonyTextureManager;
 import net.ona.mlpfrien.util.PonySlider;
 import net.ona.mlpfrien.util.TextImageButton;
 import net.ona.mlpfrien.util.BasicUtilities;
@@ -142,7 +142,7 @@ public class PonyCreatorGUI extends Screen {
         maneStyleButton = new TextImageButton(this.width / 2 +60, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
             updateTextureA(player, withManeStyle(BasicUtilities
                     .loopingInt(6,appearanceData.maneStyle()),appearanceData));}, Component.literal("Mane Style: "+appearanceData.maneStyle()), this.font);
-        snoutButton = new TextImageButton(this.width / 2 -10, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
+        snoutButton = new TextImageButton(this.width / 2 -30, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
             updateTextureA(player, withSnout(BasicUtilities
                     .loopingInt(1,appearanceData.snout()),appearanceData));}, Component.literal("Snout: "+appearanceData.snout()), this.font);
         eyesButton = new TextImageButton(this.width / 2 +60, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{

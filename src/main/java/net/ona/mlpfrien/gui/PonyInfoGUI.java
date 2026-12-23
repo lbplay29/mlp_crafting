@@ -50,7 +50,7 @@ public class PonyInfoGUI extends Screen {
         String raceString = data.race().toString().toLowerCase().replace(data.race().toString().toLowerCase().charAt(0),data.race().toString().toUpperCase().charAt(0));
         raceString = raceString.equals("Earth") ? raceString+" Pony" : raceString;
         if (data.race().canUseMagic()) {
-            addRenderableWidget(new TextImageButton(this.width/2-80,this.height/2-90,86,29,OPTION_SPRITES,button -> {
+            addRenderableWidget(new TextImageButton(this.width/2-100,this.height/2-90,56,29,CONFIRM_SPRITES,button -> {
                 Minecraft.getInstance().setScreen(new SpellManagerGUI());
             },Component.literal("Spells"),this.font));
         }
@@ -86,7 +86,7 @@ public class PonyInfoGUI extends Screen {
             }
         }
         if (!SkillTrees.getAll().stream().filter(skillTree -> skillTree.isAvailable(data)).toList().isEmpty()) {
-            addRenderableWidget(new TextImageButton(this.width/2-80,this.height/2+57,56,29,CONFIRM_SPRITES,button -> {
+            addRenderableWidget(new TextImageButton(this.width/2-100,this.height/2+57,56,29,CONFIRM_SPRITES,button -> {
                 Minecraft.getInstance().setScreen(new SkillTreeGUI());
             },Component.literal("Skills"),this.font));
         }

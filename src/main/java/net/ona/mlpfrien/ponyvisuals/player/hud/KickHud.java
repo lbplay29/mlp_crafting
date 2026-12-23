@@ -1,21 +1,7 @@
-package net.ona.mlpfrien.ponyvisuals.hud;
+package net.ona.mlpfrien.ponyvisuals.player.hud;
 
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
-import net.ona.mlpfrien.init.PonyAttributes;
-import net.ona.mlpfrien.network.KickingHurtPayload;
-
-import java.util.List;
 
 public class KickHud {
     private static final ResourceLocation SLOT = ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/gui/sprites/textbox_letter_gui.png");

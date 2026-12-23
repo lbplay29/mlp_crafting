@@ -134,7 +134,7 @@ public class SpellManagerGUI extends Screen {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
 
-        guiGraphics.drawString(this.font,"yo mama",this.width/2-150, this.height/2-80,0xFFFFFF);
+        //guiGraphics.drawString(this.font,"yo mama",this.width/2-150, this.height/2-80,0xFFFFFF);
     }
 
     public void assignSpell(int spellIndex) {

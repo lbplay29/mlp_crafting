@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.hud;
+package net.ona.mlpfrien.ponyvisuals.player.hud;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -33,14 +33,14 @@ public final class ManaHud {
 
         int timer = castingTime.getOrDefault(player.getUUID(), 0);
 
-        int barWidth = 138;
+        int barWidth = 90;
         int barHeight = 25;
         int x = 0;
         int y = guiGraphics.guiHeight() - barHeight;
 
         guiGraphics.blit(MANA_BAR_EMPTY, x, y, 0, 0, barWidth, barHeight, barWidth, barHeight);
 
-        int frameWidth = 138;
+        int frameWidth = 90;
         int frameHeight = 25;
 
         int frameCount = 5;

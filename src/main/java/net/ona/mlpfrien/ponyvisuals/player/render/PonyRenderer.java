@@ -1,8 +1,7 @@
-package net.ona.mlpfrien.ponyvisuals.render;
+package net.ona.mlpfrien.ponyvisuals.player.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,11 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.numbers.StyledFormat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
@@ -28,10 +23,10 @@ import net.minecraft.world.scores.Scoreboard;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.ona.mlpfrien.ponyvisuals.HornAuraLayer;
-import net.ona.mlpfrien.ponyvisuals.models.PonyArmorLayer;
-import net.ona.mlpfrien.ponyvisuals.models.PonyElytraLayer;
-import net.ona.mlpfrien.ponyvisuals.models.PonyHeadLayer;
-import net.ona.mlpfrien.ponyvisuals.models.PonyModel;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyArmorLayer;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyElytraLayer;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyHeadLayer;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyModel;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;

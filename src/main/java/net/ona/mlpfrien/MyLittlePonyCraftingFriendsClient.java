@@ -10,8 +10,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.ona.mlpfrien.ponyvisuals.models.PonyArmorModel;
-import net.ona.mlpfrien.ponyvisuals.models.PonyModel;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyArmorModel;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyModel;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = MyLittlePonyCraftingFriends.MODID, dist = Dist.CLIENT)

@@ -111,18 +111,18 @@ public enum SpellComponent {
         public void apply(SpellContext context) {
             if (context.getTarget()!=null) {
                 context.getCaster().level().explode(
-                        context.getCaster(),
+                        null,
                         context.getTarget().getX(),
                         context.getTarget().getY(),
                         context.getTarget().getZ(),
-                        context.getPower(), Level.ExplosionInteraction.MOB);
-            } else {
+                        context.getPower()/2, Level.ExplosionInteraction.TNT);
+            } else if (context.getBlockTarget()!=null) {
                 context.getCaster().level().explode(
-                        context.getCaster(),
+                        null,
                         context.getBlockTarget().x,
                         context.getBlockTarget().y,
                         context.getBlockTarget().z,
-                        context.getPower(), Level.ExplosionInteraction.MOB);
+                        context.getPower()/2, Level.ExplosionInteraction.TNT);
             }
         }
     },

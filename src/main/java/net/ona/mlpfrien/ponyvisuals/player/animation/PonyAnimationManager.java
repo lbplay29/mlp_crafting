@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.animation;
+package net.ona.mlpfrien.ponyvisuals.player.animation;
 
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -9,7 +9,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.network.KickingHurtPayload;
-import net.ona.mlpfrien.ponyvisuals.models.PonyAnimation;
+import net.ona.mlpfrien.ponyvisuals.player.models.PonyAnimation;
 
 import java.util.HashMap;
 import java.util.Map;
