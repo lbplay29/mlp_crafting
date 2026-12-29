@@ -2,7 +2,6 @@ package net.ona.mlpfrien.gui.spell;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -10,7 +9,6 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
-import net.ona.mlpfrien.gui.PonyCreatorGUI;
 import net.ona.mlpfrien.gui.SpellManagerGUI;
 import net.ona.mlpfrien.magic.UnicornSpell;
 import net.ona.mlpfrien.util.TextImageButton;

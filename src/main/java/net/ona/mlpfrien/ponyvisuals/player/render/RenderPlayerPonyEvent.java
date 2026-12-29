@@ -11,15 +11,15 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-public abstract class RenderPonyEvent extends PlayerEvent {
-    private final PonyRenderer renderer;
+public abstract class RenderPlayerPonyEvent extends PlayerEvent {
+    private final PlayerPonyRenderer renderer;
     private final float partialTick;
     private final PoseStack poseStack;
     private final MultiBufferSource multiBufferSource;
     private final int packedLight;
 
     @ApiStatus.Internal
-    protected RenderPonyEvent(Player player, PonyRenderer renderer, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
+    protected RenderPlayerPonyEvent(Player player, PlayerPonyRenderer renderer, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
         super(player);
         this.renderer = renderer;
         this.partialTick = partialTick;
@@ -31,7 +31,7 @@ public abstract class RenderPonyEvent extends PlayerEvent {
     /**
      * {@return the player entity renderer}
      */
-    public PonyRenderer getRenderer() {
+    public PlayerPonyRenderer getRenderer() {
         return renderer;
     }
 
@@ -71,29 +71,29 @@ public abstract class RenderPonyEvent extends PlayerEvent {
      *
      * <p>This event is {@linkplain ICancellableEvent cancellable}, and does not {@linkplain Event.HasResult have a result}.
      * If this event is cancelled, then the player will not be rendered and the corresponding
-     * {@link RenderPonyEvent.Post} will not be fired.</p>
+     * {@link RenderPlayerPonyEvent.Post} will not be fired.</p>
      *
      * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
      * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
      */
-    public static class Pre extends RenderPonyEvent implements ICancellableEvent {
+    public static class Pre extends RenderPlayerPonyEvent implements ICancellableEvent {
         @ApiStatus.Internal
-        public Pre(Player player, PonyRenderer renderer, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
+        public Pre(Player player, PlayerPonyRenderer renderer, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
             super(player, renderer, partialTick, poseStack, multiBufferSource, packedLight);
         }
     }
 
     /**
-     * Fired <b>after</b> the player is rendered, if the corresponding {@link RenderPonyEvent.Pre} is not cancelled.
+     * Fired <b>after</b> the player is rendered, if the corresponding {@link RenderPlayerPonyEvent.Pre} is not cancelled.
      *
      * <p>This event is not {@linkplain ICancellableEvent cancellable}, and does not {@linkplain Event.HasResult have a result}.</p>
      *
      * <p>This event is fired on the {@linkplain NeoForge#EVENT_BUS main Forge event bus},
      * only on the {@linkplain LogicalSide#CLIENT logical client}.</p>
      */
-    public static class Post extends RenderPonyEvent {
+    public static class Post extends RenderPlayerPonyEvent {
         @ApiStatus.Internal
-        public Post(Player player, PonyRenderer renderer, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
+        public Post(Player player, PlayerPonyRenderer renderer, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
             super(player, renderer, partialTick, poseStack, multiBufferSource, packedLight);
         }
     }

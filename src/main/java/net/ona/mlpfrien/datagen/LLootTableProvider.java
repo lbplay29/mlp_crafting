@@ -1,10 +1,7 @@
 package net.ona.mlpfrien.datagen;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -18,8 +15,6 @@ import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.init.PonyBlocks;
 import net.ona.mlpfrien.init.PonyItems;
 
-import java.util.List;
-import java.util.Set;
 import java.util.function.BiConsumer;
 
 public class LLootTableProvider implements LootTableSubProvider {

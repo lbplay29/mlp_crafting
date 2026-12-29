@@ -1,20 +1,21 @@
-package net.ona.mlpfrien.ponyvisuals.player.render;
+package net.ona.mlpfrien.ponyvisuals.generic;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.network.PonyDataPayload;
+import net.ona.mlpfrien.ponyvisuals.player.render.PlayerPonyTextureManager;
 
 import java.io.IOException;
 import java.io.InputStream;
 
 public class CutieMarkManager {
-    public static void applyCutieMarkTexture(NativeImage image, Player player) throws IOException {
+    public static void applyCutieMarkTexture(NativeImage image, LivingEntity player, int coatColor) throws IOException {
         int marker = PonyTextureManager.rgbToAbgr(0xFF00FF);
         int markerM = PonyTextureManager.rgbToAbgr(0x00FFFF);
         NativeImage mark = loadCMTexture(player.getData(PonyAttachments.PONY_DATA));
@@ -26,7 +27,7 @@ public class CutieMarkManager {
         for (int y = 0; y < image.getHeight(); y++) {
             for (int x = 0; x < image.getWidth(); x++) {
                 if (image.getPixelRGBA(x, y) == marker) {
-                    image.setPixelRGBA(x, y, newColor(mark,progressX,progressY,player.getData(PonyAttachments.APPEARANCE_DATA).colors().getFirst()));
+                    image.setPixelRGBA(x, y, newColor(mark,progressX,progressY,coatColor));
                     if (progressX>=3) {
                         progressX = 0;
                         if (progressY>=3) {
@@ -38,7 +39,7 @@ public class CutieMarkManager {
                         progressX++;
                     }
                 } else if (image.getPixelRGBA(x, y) == markerM) {
-                    image.setPixelRGBA(x, y, newColor(mark,progressMX,progressMY,player.getData(PonyAttachments.APPEARANCE_DATA).colors().getFirst()));
+                    image.setPixelRGBA(x, y, newColor(mark,progressMX,progressMY,coatColor));
                     if (progressMX<=0) {
                         progressMX = 3;
                         if (progressMY>=3) {
@@ -73,12 +74,12 @@ public class CutieMarkManager {
         }
     }
 
-    public static void changeCutieMark(Player player, PonyData.CUTIE_MARKS newMark) {
+    public static void changeCutieMark(LivingEntity player, PonyData.CUTIE_MARKS newMark) {
         PonyData data = player.getData(PonyAttachments.PONY_DATA);
         PacketDistributor.sendToServer(new PonyDataPayload(new PonyData(data.race(),newMark, data.discoveredCM())));
     }
 
-    public static void discoverCutieMarkServer(Player player, boolean discovery) {
+    public static void discoverCutieMarkServer(LivingEntity player, boolean discovery) {
         PonyData data = player.getData(PonyAttachments.PONY_DATA);
         player.setData(PonyAttachments.PONY_DATA, new PonyData(data.race(),data.cutieMark(), discovery));
     }

@@ -1,6 +1,5 @@
 package net.ona.mlpfrien.events;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -14,28 +13,25 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,14 +39,17 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.common.data.internal.NeoForgeItemTagsProvider;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.player.*;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
@@ -60,22 +59,24 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.*;
 import net.ona.mlpfrien.data.skill.*;
-import net.ona.mlpfrien.gui.PonyCreatorGUI;
 import net.ona.mlpfrien.init.PonyTags;
 import net.ona.mlpfrien.init.PonyTriggers;
 import net.ona.mlpfrien.magic.DelayedSpellManager;
 import net.ona.mlpfrien.magic.SpellCaster;
 import net.ona.mlpfrien.network.ChangeScreenPayload;
+import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.render.GenericPonyRenderer;
+import net.ona.mlpfrien.ponyvisuals.skeleton.SkeletonPonyModel;
+import net.ona.mlpfrien.ponyvisuals.skeleton.SkeletonPonyRenderer;
 import net.ona.mlpfrien.util.PonyAttributeManager;
 import net.ona.mlpfrien.util.ReplacingPlaceContext;
 
 import java.util.*;
-import java.util.random.RandomGenerator;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID)
 public class PonyEvents {
     public static final Map<UUID, Integer> castingTime = new HashMap<>();
-    private static float lastMana;
+    private static final Map<UUID, Float> lastMana = new HashMap<>();
 
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event) {
@@ -104,7 +105,7 @@ public class PonyEvents {
         UUID id = player.getUUID();
         int timer = castingTime.getOrDefault(id, 0);
         if (unicornData.isCasting() && timer <= 0) {
-            float cost = lastMana - unicornData.mana();
+            float cost = lastMana.getOrDefault(id, unicornData.mana());
             timer = 20 + (Math.round(cost)*2);
         }
 
@@ -116,7 +117,7 @@ public class PonyEvents {
                         currentData.max_mana(), currentData.level(), false));
             }
         }
-        lastMana = unicornData.mana();
+        lastMana.put(id,unicornData.mana());
         if (timer > 0) castingTime.put(id, timer); else castingTime.remove(id);
     }
 
@@ -154,13 +155,13 @@ public class PonyEvents {
 
     @SubscribeEvent
     public static void playerEaten(LivingEntityUseItemEvent.Finish event) {
-        if (!event.getItem().has(DataComponents.FOOD)) {
+        if (!event.getItem().has(DataComponents.FOOD) || !(event.getEntity() instanceof Player player)) {
             return;
         }
-        if (event.getEntity().getData(PonyAttachments.PONY_DATA).race().canUseMagic()) {
-            UnicornData data = event.getEntity().getData(PonyAttachments.UNICORN_DATA);
-            float heal = event.getItem().getFoodProperties(event.getEntity()).nutrition() *2;
-            event.getEntity().setData(PonyAttachments.UNICORN_DATA, new UnicornData(data.spells(),data.equippedSpells(), data.spellSlots(),
+        if (player.getData(PonyAttachments.PONY_DATA).race().canUseMagic()) {
+            UnicornData data = player.getData(PonyAttachments.UNICORN_DATA);
+            float heal = event.getItem().getFoodProperties(player).nutrition() *2;
+            player.setData(PonyAttachments.UNICORN_DATA, new UnicornData(data.spells(),data.equippedSpells(), data.spellSlots(),
                     Math.min(data.mana()+heal, data.max_mana()), data.max_mana(), data.level(), data.isCasting()));
         }
     }
@@ -179,11 +180,12 @@ public class PonyEvents {
 
     @SubscribeEvent
     public static void blockPlaced(BlockEvent.EntityPlaceEvent event) {
-        PonyData data = event.getEntity().getData(PonyAttachments.PONY_DATA);
+        if (!(event.getEntity() instanceof Player player)) return;
+        PonyData data = player.getData(PonyAttachments.PONY_DATA);
         if (data.cutieMark()== PonyData.CUTIE_MARKS.BUILDING) {
             if (event.getState().is(BlockTags.LOGS)) {
                 if (!data.discoveredCM()) {
-                    discoverMark(data, (ServerPlayer) event.getEntity());
+                    discoverMark(data, (ServerPlayer) player);
                 }
             }
         }
@@ -236,10 +238,10 @@ public class PonyEvents {
         BlockPos pos = event.getPos();
         BlockState oldState = event.getLevel().getBlockState(pos);
 
-        if (oldState.getDestroySpeed(event.getLevel(), pos) < 0) {return;}
+        if (oldState.getDestroySpeed(event.getLevel(), pos) < 0 || oldState.getDestroySpeed(event.getLevel(), pos) > 49 || blockItem.getBlock().defaultBlockState()==oldState) {return;}
         if (event.getLevel().getBlockEntity(pos) != null) {return;}
 
-        if (!player.isCreative() && blockItem!=oldState.getBlock().asItem()) {
+        if (!player.isCreative() && blockItem.getBlock().defaultBlockState()!=oldState) {
             player.addItem(event.getLevel().getBlockState(pos).getBlock().asItem().getDefaultInstance());
         }
 
@@ -311,10 +313,55 @@ public class PonyEvents {
     }
 
     @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(EntityType.ZOMBIE,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.HUSK,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.DROWNED,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+
+        event.registerEntityRenderer(EntityType.SKELETON,(context -> new SkeletonPonyRenderer(context,
+                new SkeletonPonyModel(context.bakeLayer(SkeletonPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.WITHER_SKELETON,(context -> new SkeletonPonyRenderer(context,
+                new SkeletonPonyModel(context.bakeLayer(SkeletonPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.BOGGED,(context -> new SkeletonPonyRenderer(context,
+                new SkeletonPonyModel(context.bakeLayer(SkeletonPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.STRAY,(context -> new SkeletonPonyRenderer(context,
+                new SkeletonPonyModel(context.bakeLayer(SkeletonPonyModel.LAYER_LOCATION)), 0.5f)));
+    }
+
+    public static final List<Class<? extends Mob>> ponifiedMobs = List.of(Zombie.class, Husk.class, Drowned.class, Skeleton.class, WitherSkeleton.class, Stray.class,
+            Bogged.class);
+    public static boolean isPonifiable(Mob mob) {
+        for (Class<? extends Mob> type : ponifiedMobs) {
+            if (type.isInstance(mob)) return true;
+        }
+        return false;
+    }
+    @SubscribeEvent
+    public static void onMobSpawn(FinalizeSpawnEvent event) {
+        if (isPonifiable(event.getEntity())) {
+            Mob mob = event.getEntity();
+            RandomSource random = RandomSource.createNewThreadLocalInstance();
+            if ((mob instanceof Zombie) || (mob instanceof Husk) || (mob instanceof Drowned)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.BLANK,false));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(0, List.of(0x00,0x00,0x00,0x00),1, 1, 0, 0));
+            } else if ((mob instanceof Skeleton) || (mob instanceof Stray) || (mob instanceof Bogged)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.UNICORN, PonyData.CUTIE_MARKS.BLANK,false));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(0, List.of(0x00,0x00,0x00,0x00),1, 1, 0, 0));
+            } else if ((mob instanceof WitherSkeleton)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.EARTH, PonyData.CUTIE_MARKS.BLANK, false));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(0, List.of(),1, 1.25f, 0, 0));
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {return;}
         PonyAttributeManager.applyModifiers(player.getData(PonyAttachments.PONY_DATA),player);
-        if (player.getData(PonyAttachments.PONY_DATA).cutieMark()== PonyData.CUTIE_MARKS.ERROR && !(Minecraft.getInstance().screen instanceof PonyCreatorGUI)) {
+        if (player.getData(PonyAttachments.PONY_DATA).cutieMark()== PonyData.CUTIE_MARKS.ERROR) {
             PacketDistributor.sendToPlayer(player, new ChangeScreenPayload(ChangeScreenPayload.ScreenType.creator));
         }
         player.refreshDimensions();

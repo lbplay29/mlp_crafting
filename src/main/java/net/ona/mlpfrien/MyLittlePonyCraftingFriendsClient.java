@@ -10,8 +10,10 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyArmorModel;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.PonyArmorModel;
+import net.ona.mlpfrien.ponyvisuals.player.PlayerPonyModel;
+import net.ona.mlpfrien.ponyvisuals.skeleton.SkeletonPonyModel;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = MyLittlePonyCraftingFriends.MODID, dist = Dist.CLIENT)
@@ -34,7 +36,8 @@ public class MyLittlePonyCraftingFriendsClient {
 
     @SubscribeEvent
     public static void registeringLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(PonyModel.LAYER_LOCATION, PonyModel::createBodyLayer);
+        event.registerLayerDefinition(GenericPonyModel.LAYER_LOCATION, GenericPonyModel::createBodyLayer);
+        event.registerLayerDefinition(SkeletonPonyModel.LAYER_LOCATION, SkeletonPonyModel::createBodyLayer);
         event.registerLayerDefinition(PonyArmorModel.INNER_LAYER, PonyArmorModel::createInnerLayer);
         event.registerLayerDefinition(PonyArmorModel.OUTER_LAYER, PonyArmorModel::createOuterLayer);
     }

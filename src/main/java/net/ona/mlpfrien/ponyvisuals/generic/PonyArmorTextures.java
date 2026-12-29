@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.player.models;
+package net.ona.mlpfrien.ponyvisuals.generic;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;

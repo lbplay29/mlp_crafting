@@ -4,7 +4,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.ona.mlpfrien.data.PonyAttachments;
-import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.data.skill.PonySkills;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

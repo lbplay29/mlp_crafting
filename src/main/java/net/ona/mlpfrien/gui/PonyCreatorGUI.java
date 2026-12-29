@@ -2,7 +2,7 @@ package net.ona.mlpfrien.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -18,11 +18,12 @@ import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.network.AppearanceDataPayload;
 import net.ona.mlpfrien.network.PonyDataPayload;
-import net.ona.mlpfrien.ponyvisuals.player.render.CutieMarkManager;
-import net.ona.mlpfrien.ponyvisuals.player.render.PonyTextureManager;
+import net.ona.mlpfrien.ponyvisuals.player.PlayerPonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.CutieMarkManager;
+import net.ona.mlpfrien.ponyvisuals.player.render.PlayerPonyTextureManager;
+import net.ona.mlpfrien.util.BasicUtilities;
 import net.ona.mlpfrien.util.PonySlider;
 import net.ona.mlpfrien.util.TextImageButton;
-import net.ona.mlpfrien.util.BasicUtilities;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -141,8 +142,8 @@ public class PonyCreatorGUI extends Screen {
             updateTab(TABS.other);}, Component.literal("Other"), this.font));
         maneStyleButton = new TextImageButton(this.width / 2 +60, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
             updateTextureA(player, withManeStyle(BasicUtilities
-                    .loopingInt(6,appearanceData.maneStyle()),appearanceData));}, Component.literal("Mane Style: "+appearanceData.maneStyle()), this.font);
-        snoutButton = new TextImageButton(this.width / 2 -30, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
+                    .loopingInt(PlayerPonyModel.maneStyles-1,appearanceData.maneStyle()),appearanceData));}, Component.literal("Mane Style: "+appearanceData.maneStyle()), this.font);
+        snoutButton = new TextImageButton(this.width / 2 -20, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
             updateTextureA(player, withSnout(BasicUtilities
                     .loopingInt(1,appearanceData.snout()),appearanceData));}, Component.literal("Snout: "+appearanceData.snout()), this.font);
         eyesButton = new TextImageButton(this.width / 2 +60, this.height / 2 +100, 86, 29, OPTION_SPRITES, button ->{
@@ -310,11 +311,11 @@ public class PonyCreatorGUI extends Screen {
 
     public void updateTextureP(Player player, PonyData data) {
         PacketDistributor.sendToServer(new PonyDataPayload(data));
-        PonyTextureManager.createTexture((AbstractClientPlayer) player);
+        PlayerPonyTextureManager.createTexture((AbstractClientPlayer) player);
     }
     public void updateTextureA(Player player, AppearanceData data) {
         PacketDistributor.sendToServer(new AppearanceDataPayload(data));
-        PonyTextureManager.createTexture((AbstractClientPlayer) player);
+        PlayerPonyTextureManager.createTexture((AbstractClientPlayer) player);
         updateText(data);
     }
 

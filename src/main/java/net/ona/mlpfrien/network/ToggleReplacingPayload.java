@@ -5,7 +5,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
-import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.data.skill.SkillStateData;
 
 public record ToggleReplacingPayload(SkillStateData data) implements CustomPacketPayload {

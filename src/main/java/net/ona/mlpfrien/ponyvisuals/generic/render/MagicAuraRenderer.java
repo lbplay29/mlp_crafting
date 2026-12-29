@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals;
+package net.ona.mlpfrien.ponyvisuals.generic.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -24,12 +24,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.PonyAttachments;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.*;
 
 /**
  * Draws a translucent, glowing aura around a held item, tinted with the holder's magic color
@@ -91,7 +86,7 @@ public final class MagicAuraRenderer {
     }
 
     /** The player's aura color as 0xRRGGBB, or -1 if their appearance data has no aura color. */
-    public static int auraRgb(Player player) {
+    public static int auraRgb(LivingEntity player) {
         List<Integer> colors = player.getData(PonyAttachments.APPEARANCE_DATA).colors();
         if (colors.size() <= AURA_COLOR_INDEX) return -1;
         return colors.get(AURA_COLOR_INDEX) & 0xFFFFFF;
@@ -112,10 +107,10 @@ public final class MagicAuraRenderer {
 
     public static void renderAura(LivingEntity entity, ItemStack stack, ItemDisplayContext displayContext,
                                   boolean leftHand, PoseStack poseStack, MultiBufferSource buffer) {
-        if (stack.isEmpty() || !(entity instanceof Player player)) return;
-        if (UNICORNS_ONLY && !player.getData(PonyAttachments.PONY_DATA).race().canUseMagic()) return;
+        if (stack.isEmpty()) return;
+        if (UNICORNS_ONLY && !entity.getData(PonyAttachments.PONY_DATA).race().canUseMagic()) return;
 
-        int rgb = auraRgb(player);
+        int rgb = auraRgb(entity);
         if (rgb < 0) return;
 
         Minecraft mc = Minecraft.getInstance();

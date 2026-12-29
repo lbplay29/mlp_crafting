@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.player.models;
+package net.ona.mlpfrien.ponyvisuals.generic;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
 import org.joml.Matrix4f;
 
 @OnlyIn(Dist.CLIENT)
@@ -17,7 +18,7 @@ public final class HumanoidArmorPoser {
 
     // Human cube centres relative to their pivot (HumanoidModel.createMesh):
     //   head (0,-4,0), body (0,6,0), right arm (-1,4,0), left arm (1,4,0), legs (0,6,0).
-    // Pony cube centres relative to their pivot (PonyModel): head (0,-4.9,-2), body (0,1,-0.5),
+    // Pony cube centres relative to their pivot (GenericPonyModel): head (0,-4.9,-2), body (0,1,-0.5),
     // legs (0,-5.5,0) [rightArm (0,-5.25,0)]. Limbs are aligned at the bottom (hand/foot on the
     // hoof) rather than centred, so boots end up on the hooves.
 
@@ -33,7 +34,7 @@ public final class HumanoidArmorPoser {
     private static final Fit FRONT_RIGHT_LEG = new Fit(0.0F, -11.75F, 0.0F, 0, 0, 0);
     private static final Fit FRONT_LEFT_LEG = new Fit(0.0F, -12.0F, 0.0F, 0, 0, 0);
 
-    public static void pose(HumanoidModel<?> human, PonyModel<?> pony, boolean legsOnFrontLegs) {
+    public static void pose(HumanoidModel<?> human, GenericPonyModel<?> pony, boolean legsOnFrontLegs) {
         place(human.head, HEAD, pony.head);
         human.hat.copyFrom(human.head);
         place(human.body, BODY, pony.body);

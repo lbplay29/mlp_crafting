@@ -19,13 +19,16 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
+import net.ona.mlpfrien.gui.PonyCreatorGUI;
+import net.ona.mlpfrien.gui.PonyInfoGUI;
 import net.ona.mlpfrien.init.PonyAttributes;
 import net.ona.mlpfrien.init.PonyBlocks;
 import net.ona.mlpfrien.init.PonyEntities;
-import net.ona.mlpfrien.network.*;
+import net.ona.mlpfrien.network.PegasusDashPayload;
+import net.ona.mlpfrien.network.PonyDataPayload;
+import net.ona.mlpfrien.network.SpellCastPayload;
+import net.ona.mlpfrien.network.ToggleReplacingPayload;
 import net.ona.mlpfrien.ponyvisuals.player.hud.ManaHud;
-import net.ona.mlpfrien.gui.PonyCreatorGUI;
-import net.ona.mlpfrien.gui.PonyInfoGUI;
 import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = MyLittlePonyCraftingFriends.MODID, value = Dist.CLIENT)

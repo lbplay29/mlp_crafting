@@ -22,19 +22,21 @@ import net.minecraft.world.scores.ReadOnlyScoreInfo;
 import net.minecraft.world.scores.Scoreboard;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.ona.mlpfrien.ponyvisuals.HornAuraLayer;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyArmorLayer;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyElytraLayer;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyHeadLayer;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.layers.HornAuraLayer;
+import net.ona.mlpfrien.ponyvisuals.generic.layers.PonyArmorLayer;
+import net.ona.mlpfrien.ponyvisuals.generic.layers.PonyElytraLayer;
+import net.ona.mlpfrien.ponyvisuals.generic.layers.PonyHeadLayer;
+import net.ona.mlpfrien.ponyvisuals.generic.layers.PonyItemInHand;
+import net.ona.mlpfrien.ponyvisuals.generic.render.GenericPonyRenderer;
+import net.ona.mlpfrien.ponyvisuals.player.PlayerPonyModel;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
 @OnlyIn(Dist.CLIENT)
-public class PonyRenderer extends LivingEntityRenderer<AbstractClientPlayer, PonyModel<AbstractClientPlayer>> {
-    public PonyRenderer(EntityRendererProvider.Context context, float shadowRadius) {
-        super(context, new PonyModel<>(context.bakeLayer(PonyModel.LAYER_LOCATION)), shadowRadius);
+public class PlayerPonyRenderer extends GenericPonyRenderer<AbstractClientPlayer, PlayerPonyModel<AbstractClientPlayer>> {
+    public PlayerPonyRenderer(EntityRendererProvider.Context context, float shadowRadius) {
+        super(context, new PlayerPonyModel<>(context.bakeLayer(PlayerPonyModel.LAYER_LOCATION)), shadowRadius);
         this.addLayer(new PonyItemInHand<>(this,context.getItemInHandRenderer()));
         this.addLayer(new HornAuraLayer<>(this));
         this.addLayer(new PonyArmorLayer<>(this, context));
@@ -42,29 +44,22 @@ public class PonyRenderer extends LivingEntityRenderer<AbstractClientPlayer, Pon
         this.addLayer(new PonyElytraLayer<>(this, context));
     }
     public void render(AbstractClientPlayer entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPonyEvent.Pre(entity, this, partialTicks, poseStack, buffer, packedLight)).isCanceled()) return;
+        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPlayerPonyEvent.Pre(entity, this, partialTicks, poseStack, buffer, packedLight)).isCanceled()) return;
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPonyEvent.Post(entity, this, partialTicks, poseStack, buffer, packedLight) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPlayerPonyEvent.Post(entity, this, partialTicks, poseStack, buffer, packedLight) {
         });
     }
 
-    public Vec3 getRenderOffset(AbstractClientPlayer entity, float partialTicks) {
-        return new Vec3(0.0, (double)(entity.getScale() * -2.0F) / 16.0, 0.0);
-    }
-
+    @Override
     public @NotNull ResourceLocation getTextureLocation(AbstractClientPlayer player) {
         try {
-            return PonyTextureManager.getTexture(player);
+            return PlayerPonyTextureManager.getTexture(player);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    protected void scale(AbstractClientPlayer livingEntity, PoseStack poseStack, float partialTickTime) {
-        float f = 0.9375F;
-        poseStack.scale(0.9375F, 0.9375F, 0.9375F);
-    }
-
+    @Override
     protected void renderNameTag(AbstractClientPlayer entity, Component displayName, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, float partialTick) {
         double d0 = this.entityRenderDispatcher.distanceToSqr(entity);
         poseStack.pushPose();
@@ -94,7 +89,7 @@ public class PonyRenderer extends LivingEntityRenderer<AbstractClientPlayer, Pon
     }
 
     private void renderHand(PoseStack poseStack, MultiBufferSource buffer, int combinedLight, AbstractClientPlayer player, ModelPart rendererArm, ModelPart rendererArmwear) {
-        PonyModel<AbstractClientPlayer> playermodel = this.getModel();
+        PlayerPonyModel<AbstractClientPlayer> playermodel = this.getModel();
         playermodel.attackTime = 0.0F;
         playermodel.crouching = false;
         playermodel.swimAmount = 0.0F;

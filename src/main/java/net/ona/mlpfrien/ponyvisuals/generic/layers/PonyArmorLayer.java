@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals.player.models;
+package net.ona.mlpfrien.ponyvisuals.generic.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
@@ -19,6 +18,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ElytraItem;
@@ -28,9 +28,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.HumanoidArmorPoser;
+import net.ona.mlpfrien.ponyvisuals.generic.PonyArmorModel;
+import net.ona.mlpfrien.ponyvisuals.generic.PonyArmorTextures;
 
 @OnlyIn(Dist.CLIENT)
-public class PonyArmorLayer<T extends AbstractClientPlayer, M extends PonyModel<T>> extends RenderLayer<T, M> {
+public class PonyArmorLayer<T extends LivingEntity, M extends GenericPonyModel<T>> extends RenderLayer<T, M> {
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 
     private final PonyArmorModel innerModel;

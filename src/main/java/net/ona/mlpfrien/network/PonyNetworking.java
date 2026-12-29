@@ -20,6 +20,6 @@ public class PonyNetworking {
         registrar.playToServer(ToggleReplacingPayload.TYPE, ToggleReplacingPayload.STREAM_CODEC, ServerPayloadHandler::handleToggle);
         registrar.playToServer(KickingHurtPayload.TYPE, KickingHurtPayload.STREAM_CODEC, ServerPayloadHandler::handleKickHurt);
 
-        registrar.playToClient(ChangeScreenPayload.TYPE,ChangeScreenPayload.STREAM_CODEC, ClientPayloadHandler::handleScreenChange);
+        registrar.playToClient(ChangeScreenPayload.TYPE,ChangeScreenPayload.STREAM_CODEC, (payload, context)-> ClientPayloadHandler.handleScreenChange(payload,context));
     }
 }

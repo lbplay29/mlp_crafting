@@ -1,15 +1,11 @@
-package net.ona.mlpfrien.ponyvisuals.player.models;
+package net.ona.mlpfrien.ponyvisuals.generic;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -93,7 +89,7 @@ public class PonyArmorModel {
         return LayerDefinition.create(mesh, 128, 128);
     }
 
-    public void copyPose(PonyModel<?> pony) {
+    public void copyPose(GenericPonyModel<?> pony) {
         root.copyFrom(pony.root);
         head.copyFrom(pony.head);
         body.copyFrom(pony.body);

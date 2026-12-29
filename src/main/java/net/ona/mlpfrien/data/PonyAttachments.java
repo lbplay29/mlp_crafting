@@ -6,7 +6,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.skill.SkillStateData;
 
-import java.util.Set;
 import java.util.function.Supplier;
 
 public class PonyAttachments {

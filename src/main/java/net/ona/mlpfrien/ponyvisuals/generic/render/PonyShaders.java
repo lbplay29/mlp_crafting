@@ -1,4 +1,4 @@
-package net.ona.mlpfrien.ponyvisuals;
+package net.ona.mlpfrien.ponyvisuals.generic.render;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.ShaderInstance;

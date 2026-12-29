@@ -9,7 +9,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.network.KickingHurtPayload;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyAnimation;
+import net.ona.mlpfrien.ponyvisuals.generic.PonyAnimation;
 
 import java.util.HashMap;
 import java.util.Map;

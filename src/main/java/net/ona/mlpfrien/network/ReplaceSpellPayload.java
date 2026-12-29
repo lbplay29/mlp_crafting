@@ -1,6 +1,5 @@
 package net.ona.mlpfrien.network;
 
-import com.mojang.datafixers.types.Type;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

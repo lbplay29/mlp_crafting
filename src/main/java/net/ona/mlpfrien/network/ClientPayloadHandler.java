@@ -8,7 +8,11 @@ import net.ona.mlpfrien.gui.PonyInfoGUI;
 public class ClientPayloadHandler {
     public static void handleScreenChange(ChangeScreenPayload payload, IPayloadContext context) {
         switch (payload.screen()) {
-            case creator ->Minecraft.getInstance().setScreen(new PonyCreatorGUI(false));
+            case creator -> {
+                if (!(Minecraft.getInstance().screen instanceof PonyCreatorGUI)) {
+                    Minecraft.getInstance().setScreen(new PonyCreatorGUI(false));
+                }
+            }
             case creator_simple -> Minecraft.getInstance().setScreen(new PonyCreatorGUI(true));
             case info -> Minecraft.getInstance().setScreen(new PonyInfoGUI());
         }

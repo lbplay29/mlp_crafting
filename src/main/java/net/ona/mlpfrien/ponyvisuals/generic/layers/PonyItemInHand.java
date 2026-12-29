@@ -1,9 +1,8 @@
-package net.ona.mlpfrien.ponyvisuals.player.render;
+package net.ona.mlpfrien.ponyvisuals.generic.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -11,16 +10,17 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.ona.mlpfrien.data.PonyAttachments;
 import net.ona.mlpfrien.data.PonyData;
 import net.ona.mlpfrien.init.PonyTags;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
 
 @OnlyIn(Dist.CLIENT)
-public class PonyItemInHand<T extends AbstractClientPlayer, M extends PonyModel<T>> extends RenderLayer<T, M> {
+public class PonyItemInHand<T extends LivingEntity, M extends GenericPonyModel<T>> extends RenderLayer<T, M> {
     private final ItemInHandRenderer itemInHandRenderer;
 
     public PonyItemInHand(RenderLayerParent<T, M> renderer, ItemInHandRenderer itemInHandRenderer) {

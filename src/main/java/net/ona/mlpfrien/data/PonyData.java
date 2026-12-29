@@ -11,14 +11,11 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.common.data.internal.NeoForgeAdvancementProvider;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.skill.PonySkills;
 
 import javax.annotation.Nullable;
 import java.util.List;
-
-import static net.ona.mlpfrien.util.BasicUtilities.id;
 
 public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
 

@@ -1,19 +1,21 @@
-package net.ona.mlpfrien.ponyvisuals;
+package net.ona.mlpfrien.ponyvisuals.generic.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.ona.mlpfrien.ponyvisuals.player.models.PonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
+import net.ona.mlpfrien.ponyvisuals.generic.render.MagicAuraRenderer;
+import net.ona.mlpfrien.ponyvisuals.player.PlayerPonyModel;
 
 @OnlyIn(Dist.CLIENT)
-public class HornAuraLayer<T extends AbstractClientPlayer, M extends PonyModel<T>> extends RenderLayer<T, M> {
+public class HornAuraLayer<T extends LivingEntity, M extends GenericPonyModel<T>> extends RenderLayer<T, M> {
     private static final float HORN_ALPHA_MULTIPLIER = 1.0F;
 
     public HornAuraLayer(RenderLayerParent<T, M> renderer) {
