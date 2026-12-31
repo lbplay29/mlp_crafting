@@ -10,6 +10,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.ona.mlpfrien.ponyvisuals.enderman.EnderManPonyModel;
 import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
 import net.ona.mlpfrien.ponyvisuals.generic.PonyArmorModel;
 import net.ona.mlpfrien.ponyvisuals.player.PlayerPonyModel;
@@ -38,6 +39,7 @@ public class MyLittlePonyCraftingFriendsClient {
     public static void registeringLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GenericPonyModel.LAYER_LOCATION, GenericPonyModel::createBodyLayer);
         event.registerLayerDefinition(SkeletonPonyModel.LAYER_LOCATION, SkeletonPonyModel::createBodyLayer);
+        event.registerLayerDefinition(EnderManPonyModel.LAYER_LOCATION, EnderManPonyModel::createBodyLayer);
         event.registerLayerDefinition(PonyArmorModel.INNER_LAYER, PonyArmorModel::createInnerLayer);
         event.registerLayerDefinition(PonyArmorModel.OUTER_LAYER, PonyArmorModel::createOuterLayer);
     }

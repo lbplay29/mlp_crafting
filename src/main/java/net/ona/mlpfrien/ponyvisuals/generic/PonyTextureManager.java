@@ -55,6 +55,8 @@ public class PonyTextureManager {
             return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/stray.png");
         } else if (entity instanceof Bogged) {
             return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/bogged.png");
+        } else if (entity instanceof EnderMan) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/enderman.png");
         }
         return BASE_TEXTURE;
     }
