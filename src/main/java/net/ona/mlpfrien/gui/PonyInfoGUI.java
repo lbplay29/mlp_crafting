@@ -105,6 +105,7 @@ public class PonyInfoGUI extends Screen {
             case BUILDING -> "Your talent is building structures and decorating";
             case MINING -> "Your talent is mining, and harvesting stones";
             case EXPLORING -> "Your talent is exploring the world";
+            case EQUALS -> "Soiuz nerushimyj respublik svobodnykh";
         };
     }
 }

@@ -24,6 +24,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -68,6 +71,7 @@ import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
 import net.ona.mlpfrien.ponyvisuals.generic.render.GenericPonyRenderer;
 import net.ona.mlpfrien.ponyvisuals.skeleton.SkeletonPonyModel;
 import net.ona.mlpfrien.ponyvisuals.skeleton.SkeletonPonyRenderer;
+import net.ona.mlpfrien.util.BasicUtilities;
 import net.ona.mlpfrien.util.PonyAttributeManager;
 import net.ona.mlpfrien.util.ReplacingPlaceContext;
 
@@ -329,10 +333,26 @@ public class PonyEvents {
                 new SkeletonPonyModel(context.bakeLayer(SkeletonPonyModel.LAYER_LOCATION)), 0.5f)));
         event.registerEntityRenderer(EntityType.STRAY,(context -> new SkeletonPonyRenderer(context,
                 new SkeletonPonyModel(context.bakeLayer(SkeletonPonyModel.LAYER_LOCATION)), 0.5f)));
+
+        event.registerEntityRenderer(EntityType.VILLAGER,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.ZOMBIE_VILLAGER,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.WANDERING_TRADER,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.WITCH,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+
+        event.registerEntityRenderer(EntityType.PILLAGER,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.EVOKER,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
+        event.registerEntityRenderer(EntityType.VINDICATOR,(context -> new GenericPonyRenderer<>(context,
+                new GenericPonyModel<>(context.bakeLayer(GenericPonyModel.LAYER_LOCATION)), 0.5f)));
     }
 
     public static final List<Class<? extends Mob>> ponifiedMobs = List.of(Zombie.class, Husk.class, Drowned.class, Skeleton.class, WitherSkeleton.class, Stray.class,
-            Bogged.class);
+            Bogged.class, AbstractVillager.class, AbstractIllager.class, ZombieVillager.class, EnderMan.class, Witch.class);
     public static boolean isPonifiable(Mob mob) {
         for (Class<? extends Mob> type : ponifiedMobs) {
             if (type.isInstance(mob)) return true;
@@ -344,7 +364,13 @@ public class PonyEvents {
         if (isPonifiable(event.getEntity())) {
             Mob mob = event.getEntity();
             RandomSource random = RandomSource.createNewThreadLocalInstance();
-            if ((mob instanceof Zombie) || (mob instanceof Husk) || (mob instanceof Drowned)) {
+            if ((mob instanceof ZombieVillager)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.BLANK, false));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(random.nextInt(0,GenericPonyModel.maneStyles),
+                        List.of(BasicUtilities.randomColor(new int[]{90,120,90},new int[]{60,90,60}),BasicUtilities.randomColor(new int[]{90,120,90},new int[]{60,90,60}),BasicUtilities.randomColor(new int[]{90,120,90},new int[]{60,90,60}),BasicUtilities.randomColor(new int[]{90,120,90},new int[]{60,90,60})),
+                        random.nextInt(75,125)/100f, random.nextInt(75,125)/100f,
+                        random.nextInt(0,10), random.nextInt(0,2)));
+            } else if ((mob instanceof Zombie) || (mob instanceof Husk) || (mob instanceof Drowned)) {
                 mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.BLANK,false));
                 mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(0, List.of(0x00,0x00,0x00,0x00),1, 1, 0, 0));
             } else if ((mob instanceof Skeleton) || (mob instanceof Stray) || (mob instanceof Bogged)) {
@@ -353,6 +379,30 @@ public class PonyEvents {
             } else if ((mob instanceof WitherSkeleton)) {
                 mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.EARTH, PonyData.CUTIE_MARKS.BLANK, false));
                 mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(0, List.of(),1, 1.25f, 0, 0));
+            } else if ((mob instanceof AbstractVillager)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.BLANK, false));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(random.nextInt(0,GenericPonyModel.maneStyles),
+                        List.of(BasicUtilities.randomColor(null,null),BasicUtilities.randomColor(null,null),BasicUtilities.randomColor(null,null),BasicUtilities.randomColor(null,null)),
+                        random.nextInt(75,125)/100f, random.nextInt(75,125)/100f,
+                        random.nextInt(0,10), random.nextInt(0,2)));
+            } else if ((mob instanceof AbstractIllager)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.EQUALS, true));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(random.nextInt(0,GenericPonyModel.maneStyles),
+                        List.of(BasicUtilities.randomColor(new int[]{170,170,170},new int[]{150,150,150}),BasicUtilities.randomColor(new int[]{170,170,170},new int[]{150,150,150}),BasicUtilities.randomColor(new int[]{170,170,170},new int[]{150,150,150}),BasicUtilities.randomColor(new int[]{170,170,170},new int[]{150,150,150})),
+                        random.nextInt(75,125)/100f, random.nextInt(75,125)/100f,
+                        99, random.nextInt(0,2)));
+            } else if ((mob instanceof Witch)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.EQUALS, true));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(random.nextInt(0,GenericPonyModel.maneStyles),
+                        List.of(BasicUtilities.randomColor(new int[]{190,190,190},new int[]{100,100,100}),BasicUtilities.randomColor(new int[]{190,190,190},new int[]{100,100,100}),BasicUtilities.randomColor(new int[]{190,190,190},new int[]{100,100,100}),BasicUtilities.randomColor(new int[]{190,190,190},new int[]{100,100,100})),
+                        random.nextInt(75,125)/100f, random.nextInt(75,125)/100f,
+                        99, random.nextInt(0,2)));
+            } else if ((mob instanceof WanderingTrader)) {
+                mob.setData(PonyAttachments.PONY_DATA, new PonyData(PonyData.RACES.values()[random.nextInt(0,3)], PonyData.CUTIE_MARKS.BLANK, false));
+                mob.setData(PonyAttachments.APPEARANCE_DATA, new AppearanceData(random.nextInt(0,GenericPonyModel.maneStyles),
+                        List.of(BasicUtilities.randomColor(null,null),BasicUtilities.randomColor(null,null),BasicUtilities.randomColor(null,null),BasicUtilities.randomColor(null,null)),
+                        random.nextInt(75,125)/100f, random.nextInt(75,125)/100f,
+                        random.nextInt(0,10), random.nextInt(0,2)));
             }
         }
     }

@@ -61,7 +61,8 @@ public record PonyData(RACES race,CUTIE_MARKS cutieMark, boolean discoveredCM) {
         EXPLORING(List.of(new AttModifiers(Attributes.SAFE_FALL_DISTANCE,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
                 ,10, AttributeModifier.Operation.ADD_VALUE,PonySkills.FALL_RESIST),new AttModifiers(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
                 ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_SPEED),new AttModifiers(Attributes.JUMP_STRENGTH,ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID,"exploring_fall")
-                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_JUMP)));
+                ,0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,PonySkills.HIGH_JUMP))),
+        EQUALS(List.of());
 
         private final List<AttModifiers> cutieModifiers;
         CUTIE_MARKS(List<AttModifiers> raceModifiers) {

@@ -100,6 +100,7 @@ public class PlayerPonyRenderer extends GenericPonyRenderer<AbstractClientPlayer
         rendererArmwear.render(poseStack, buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(player))), combinedLight, OverlayTexture.NO_OVERLAY);
     }
 
+    @Override
     protected void setupRotations(AbstractClientPlayer entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick, float scale) {
         float f = entity.getSwimAmount(partialTick);
         float f1 = entity.getViewXRot(partialTick);

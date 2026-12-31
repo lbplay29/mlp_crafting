@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.WanderingTrader;
 import net.ona.mlpfrien.MyLittlePonyCraftingFriends;
 import net.ona.mlpfrien.data.AppearanceData;
 import net.ona.mlpfrien.data.PonyAttachments;
@@ -44,7 +45,7 @@ public class PonyTextureManager {
             return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/drowned.png");
         } else if (entity instanceof Husk) {
             return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/husk.png");
-        } else if (entity instanceof Zombie) {
+        } else if (entity instanceof Zombie && !(entity instanceof ZombieVillager)) {
             return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/zombie.png");
         } else if (entity instanceof Skeleton) {
             return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/skeleton.png");
@@ -73,6 +74,8 @@ public class PonyTextureManager {
             applyMagicColor(image, newColor.get(3));
             CutieMarkManager.applyCutieMarkTexture(image,player, newColor.getFirst());
 
+            if (getEntityOverlay(player)!=BASE_TEXTURE) applyEntityOverlay(image,player);
+
             DynamicTexture texture = new DynamicTexture(image);
             ResourceLocation location = ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "dynamic/pony/" + player.getUUID());
             Minecraft.getInstance().getTextureManager().register(location, texture);
@@ -85,6 +88,41 @@ public class PonyTextureManager {
         }
     }
 
+
+    public static void applyEntityOverlay(NativeImage image, LivingEntity entity) {
+        try (InputStream stream = Minecraft.getInstance().getResourceManager().open(getEntityOverlay(entity))) {
+            NativeImage overlayTexture = NativeImage.read(stream);
+
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int alpha = (overlayTexture.getPixelRGBA(x,y) >> 24) & 0xFF;
+                    if (alpha!= 0) {
+                        image.setPixelRGBA(x,y,overlayTexture.getPixelRGBA(x,y));
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public static ResourceLocation getEntityOverlay(LivingEntity entity) {
+        if (entity instanceof ZombieVillager) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/zombie_villager.png");
+        } else if (entity instanceof Evoker) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/evoker.png");
+        } else if (entity instanceof Pillager) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/pillager.png");
+        } else if (entity instanceof Vindicator) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/vindicator.png");
+        } else if (entity instanceof Witch) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/witch.png");
+        } else if (entity instanceof Illusioner) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/illusioner.png");
+        } else if (entity instanceof WanderingTrader) {
+            return ResourceLocation.fromNamespaceAndPath(MyLittlePonyCraftingFriends.MODID, "textures/entity/wandering_trader.png");
+        }
+        return BASE_TEXTURE;
+    }
 
     public static NativeImage loadBaseTexture() throws IOException {
         try (InputStream stream = Minecraft.getInstance().getResourceManager().open(BASE_TEXTURE)) {
@@ -184,30 +222,6 @@ public class PonyTextureManager {
 
         return (r << 16) | (g << 8) | b;
     }
-
-//    public static List<Integer> applyEntityModifier(List<Integer> color, LivingEntity entity) {
-//        List<Integer> newColor = new ArrayList<>(color);
-//        for (int i = 0; i<color.size();i++) {
-//            float[] colorHSB = java.awt.Color.RGBtoHSB((color.get(i) >> 16) & 0xFF, (color.get(i) >> 8) & 0xFF, color.get(i) & 0xFF, null);
-//            List<Integer> targetRGB = color;
-//
-//            if (entity instanceof Zombie) {
-//                targetRGB = List.of(0x3b622f,0x000000,0xf9f9f9,0x3f3f3f);
-//            }
-//
-//            float[] targetHSB = java.awt.Color.RGBtoHSB((targetRGB.get(i) >> 16) & 0xFF, (targetRGB.get(i) >> 8) & 0xFF, targetRGB.get(i) & 0xFF, null);
-//            for (int j = 0; j < colorHSB.length; j++) {
-//                float diff = colorHSB[j] - targetHSB[j];
-//                diff -= Math.round(diff);
-//                float hue = colorHSB[j] + diff;
-//                hue -= (float) Math.floor(hue);
-//                colorHSB[j] = hue;
-//            }
-//            newColor.set(i, java.awt.Color.HSBtoRGB(colorHSB[0],colorHSB[1],colorHSB[2]));
-//        }
-//
-//        return newColor;
-//    }
 
     public static int argbToAbgr(int rgb) {
         int a = (rgb >> 24) & 0xFF;

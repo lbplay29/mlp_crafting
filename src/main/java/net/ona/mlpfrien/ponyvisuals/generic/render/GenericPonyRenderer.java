@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.ona.mlpfrien.ponyvisuals.generic.GenericPonyModel;
@@ -86,6 +87,6 @@ public class GenericPonyRenderer<T extends LivingEntity, M extends GenericPonyMo
     @Override
     protected void setupRotations(T entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick, float scale) {
         super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick, scale);
-        poseStack.translate(0,0.15f,0);
+        if (!(entity instanceof Player)) poseStack.translate(0,0.125f,0);
     }
 }
